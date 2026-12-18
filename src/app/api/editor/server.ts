@@ -19,10 +19,13 @@ const apiUrl = env.GITHUB_API_URL || "https://api.github.com";
 export const isJudith = (login: string) =>
   login.toLowerCase() === (env.EDITOR_GITHUB_LOGIN || "Juditho19").toLowerCase();
 
-export const sealer = () => new SessionSealer(env.SESSION_SECRET ?? "");
+/** The sealing key is made from the OAuth secret, so there is one secret less to set up. */
+const sessionSecret = env.SESSION_SECRET || `judith-editor-session:${env.GITHUB_CLIENT_SECRET ?? ""}`;
+
+export const sealer = () => new SessionSealer(sessionSecret);
 
 export const isReady = () =>
-  Boolean(env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET && (env.SESSION_SECRET ?? "").length >= 32);
+  Boolean(env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET && sessionSecret.length >= 32);
 
 export const github = () =>
   new GitHubLogin({

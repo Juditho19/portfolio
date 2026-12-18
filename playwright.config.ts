@@ -21,7 +21,6 @@ export default defineConfig({
         GITHUB_API_URL: GITHUB,
         GITHUB_CLIENT_ID: "test-client",
         GITHUB_CLIENT_SECRET: "test-secret",
-        SESSION_SECRET: "only-for-tests-only-for-tests-only-for-tests",
       },
     },
   ],

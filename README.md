@@ -29,16 +29,15 @@ Everything the pencil changes is in `src/content/site.json`, checked by `src/mod
 ## Set up editing (once)
 
 1. On GitHub: Settings, Developer settings, OAuth Apps, New OAuth App.
-   - Homepage URL: `https://<your address>`
-   - Authorization callback URL: `https://<your address>/api/editor/callback`
+   - Homepage URL: `https://judith-onyejekwe.vercel.app`
+   - Authorization callback URL: `https://judith-onyejekwe.vercel.app/api/editor/callback`
 2. On the host, add these environment variables for Production, then redeploy:
 
 | Name | Value |
 |---|---|
 | `GITHUB_CLIENT_ID` | From the OAuth App |
 | `GITHUB_CLIENT_SECRET` | From the OAuth App. Never put it in a file here |
-| `SESSION_SECRET` | Any random text of 32 characters or more |
 
-Optional: `EDITOR_GITHUB_LOGIN` (who may edit), `EDITOR_BRANCH` (default `main`), `NEXT_PUBLIC_SITE_URL` (only with your own domain).
+Optional: `SESSION_SECRET` (32 characters or more, to seal sessions with a key of their own), `EDITOR_GITHUB_LOGIN` (who may edit), `EDITOR_BRANCH` (default `main`), `NEXT_PUBLIC_SITE_URL` (only with your own domain).
 
 To try the editor on your computer without GitHub, run it with `NEXT_PUBLIC_EDITOR_DEMO=1`. Publish is switched off in that mode.
