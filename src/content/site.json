@@ -6,9 +6,15 @@
   },
   "heroLines": [
     "JUDITH",
-    "ONYEJEKWE IFEOMA"
+    " IFEOMA ONYEJEKWE"
   ],
   "copy": {
+    "nav": {
+      "work": "Work",
+      "about": "About",
+      "services": "Services",
+      "contact": "Contact"
+    },
     "hero": {
       "viewWork": "View work",
       "hireMe": "Hire me",
@@ -72,12 +78,6 @@
       "copyEmail": "Copy email",
       "copied": "Copied",
       "copyFailed": "Select it to copy"
-    },
-    "nav": {
-      "work": "Work",
-      "about": "About",
-      "services": "Services",
-      "contact": "Contact"
     },
     "footer": {
       "top": "Back to top"
