@@ -3,7 +3,7 @@
 import { useMemo, useRef, type CSSProperties } from "react";
 import { ButtonLink } from "@/components/shared/ButtonLink";
 import { Magnetic } from "@/components/shared/Magnetic";
-import { edit, useSite } from "@/components/site/SiteContext";
+import { edit, editPicture, useSite } from "@/components/site/SiteContext";
 import type { HeroLook } from "@/types";
 import manifest from "../../../public/frames/manifest.json";
 import styles from "./hero.module.css";
@@ -15,33 +15,47 @@ export function Hero() {
   const identity = content.identity();
   const copy = content.copy().hero;
   const lines = content.heroLines();
-  const look = useMemo<HeroLook>(() => ({ lines, ...design.hero() }), [lines, design]);
+  const { hero: photo, heroScroll, heroSize, heroShift } = content.portraits();
+  const look = useMemo<HeroLook>(
+    () => ({ lines, size: heroSize / 100, shift: heroShift / 100, ...design.hero() }),
+    [lines, design, heroSize, heroShift],
+  );
+  const first = photo?.src;
+  const second = heroScroll?.src;
+  const photos = useMemo(() => (first ? [first, ...(second ? [second] : [])] : []), [first, second]);
   const track = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const { playing, panelGone } = useHeroStage(track, canvas, manifest, look);
+  const spot = useRef<HTMLDivElement>(null);
+  const { playing, panelGone } = useHeroStage(track, canvas, spot, photos, manifest, look);
   const { desktop, mobile } = manifest;
 
   return (
     <section id="top" ref={track} aria-labelledby="hero-title" className={styles.track} style={design.heroText() as CSSProperties}>
       <div className={styles.stage}>
-        <div className={styles.field} data-playing={playing} {...edit("heroLines")}>
+        <div
+          className={styles.field}
+          data-playing={playing}
+          style={{ "--size": heroSize / 100, "--shift": `${heroShift}%` } as CSSProperties}
+          {...edit("heroLines")}
+        >
           {/* The opening picture, complete without script or motion. */}
           <div className={styles.still}>
             <div className={styles.panel} />
             <p aria-hidden="true" className={styles.name}>{lines[0]}</p>
             <p aria-hidden="true" className={styles.surname}>{lines[1]}</p>
             <picture>
-              <source media={LARGE_FRAMES} srcSet={frameUrl(desktop, 1)} />
+              {photo ? null : <source media={LARGE_FRAMES} srcSet={frameUrl(desktop, 1)} />}
               <img
-                src={frameUrl(mobile, 1)}
+                src={photo?.src ?? frameUrl(mobile, 1)}
                 width={desktop.width}
                 height={desktop.height}
-                alt={copy.portraitAlt}
+                alt={photo?.alt || copy.portraitAlt}
                 fetchPriority="high"
               />
             </picture>
           </div>
           <canvas ref={canvas} aria-hidden="true" className={styles.canvas} />
+          <div ref={spot} className={styles.spot} {...editPicture("portraits.hero")} />
 
           <div className={styles.words}>
             <h1 id="hero-title" className={styles.role} {...edit("identity.role")}>

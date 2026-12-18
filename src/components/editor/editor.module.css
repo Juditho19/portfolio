@@ -320,15 +320,32 @@
     bottom: 0;
     left: 0;
     width: auto;
-    height: 56dvh;
+    height: 60dvh;
     border-radius: 22px 22px 0 0;
   }
 }
 
 @media (max-width: 700px) {
-  .side {
+  .side,
+  .hint,
+  .bottom small {
     display: none;
   }
+  .tabs {
+    margin-top: 10px;
+  }
+}
+
+.working {
+  color: #565b69;
+  font-size: 15px;
+}
+.gallery {
+  border-bottom: 1px solid #e0d4c4;
+}
+.bottom small {
+  display: block;
+  padding: 8px 6px 0;
 }
 
 /* What can be clicked while editing. */
@@ -338,4 +355,24 @@
 :global([data-editing] [data-edit]:hover) {
   outline: 3px dashed #7fa8ff;
   outline-offset: 4px;
+}
+/* Pictures say so themselves, because an outline is easy to miss on them. */
+:global([data-editing] [data-picture])::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  width: max-content;
+  padding: 10px 16px;
+  border: 2px solid #fbe6cf;
+  border-radius: 99px;
+  background: #0d1425;
+  color: #fbe6cf;
+  content: "Change picture";
+  font: 700 15px/1 "Archivo Variable", system-ui, sans-serif;
+  pointer-events: none;
+  translate: -50% -50%;
+}
+:global([data-editing] [data-picture]:hover)::after {
+  background: #a54424;
 }

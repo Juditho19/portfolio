@@ -1,0 +1,192 @@
+/* Preview bar and publishing show. Fixed colors, so no design choice can hide the controls. */
+.bar {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  z-index: 80;
+  display: flex;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  align-items: center;
+  gap: 12px 28px;
+  padding: 12px 12px 12px 24px;
+  border-radius: 22px;
+  background: #fffaf4;
+  color: #141a2a;
+  box-shadow: 0 18px 60px rgb(0 0 0 / 0.5);
+  font: 400 16px/1.4 "Archivo Variable", system-ui, sans-serif;
+  translate: -50% 0;
+  animation: arrive 620ms cubic-bezier(0.2, 0.9, 0.25, 1.1);
+}
+.bar > div,
+.actions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+.bar button,
+.actions button {
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 14px;
+  background: #efe5d8;
+  color: #141a2a;
+  font-size: 16px;
+  font-weight: 700;
+  transition: scale 200ms;
+}
+.bar button:hover,
+.actions button:hover {
+  scale: 1.04;
+}
+.bar .go,
+.actions .go {
+  background: #a54424;
+  color: #fff;
+}
+.bar button:focus-visible {
+  outline: 3px solid #2f5fc4;
+  outline-offset: 2px;
+}
+
+.show {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0d1425;
+  color: #fff;
+  font: 400 17px/1.45 "Archivo Variable", system-ui, sans-serif;
+  animation: appear 400ms;
+}
+.show canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* A dark sheet of its own keeps the words readable on every palette. */
+.caption {
+  position: absolute;
+  right: 0;
+  bottom: clamp(16px, 5vh, 56px);
+  left: 0;
+  display: grid;
+  width: min(620px, calc(100% - 32px));
+  justify-items: center;
+  gap: 16px;
+  margin: auto;
+  padding: 26px 24px;
+  border-radius: 28px;
+  background: #0d1425;
+  text-align: center;
+}
+.caption h2 {
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.caption ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.caption li {
+  padding: 5px 14px;
+  border: 2px solid #55607c;
+  border-radius: 99px;
+  color: #c4cbdb;
+  font-size: 15px;
+  font-weight: 650;
+  transition: background 400ms, color 400ms, border-color 400ms;
+}
+.caption li[data-state="done"] {
+  border-color: #ccac8a;
+  background: #ccac8a;
+  color: #0d1425;
+}
+.caption li[data-state="now"] {
+  border-color: #fbe6cf;
+  color: #fff;
+  animation: breathe 1.5s ease-in-out infinite alternate;
+}
+.caption p {
+  color: #c4cbdb;
+  font-size: 16px;
+}
+.show :focus-visible {
+  outline: 3px solid #fbe6cf;
+  outline-offset: 3px;
+}
+
+.pill {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 80;
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px 0 20px;
+  border: 2px solid #fbe6cf;
+  border-radius: 99px;
+  background: #0d1425;
+  color: #fbe6cf;
+  font: 700 16px/1 "Archivo Variable", system-ui, sans-serif;
+}
+.pill span {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #55607c;
+  border-top-color: #fbe6cf;
+  border-radius: 99px;
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes arrive {
+  from { translate: -50% 140%; }
+}
+@keyframes appear {
+  from { opacity: 0; }
+}
+@keyframes breathe {
+  to { background: #34415f; }
+}
+@keyframes spin {
+  to { rotate: 1turn; }
+}
+
+@media (max-width: 700px) {
+  .bar {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+    max-width: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+    translate: none;
+    animation: none;
+  }
+  .bar button {
+    flex: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .show,
+  .caption li,
+  .pill span {
+    animation: none !important;
+  }
+}

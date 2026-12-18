@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { PictureShrinker, read, type Field } from "@/modules/editor";
 import type { Picture, SiteContent } from "@/types";
+import { Slider } from "./controls";
 import styles from "./editor.module.css";
 
 export type SetField = (path: string, value: unknown) => void;
@@ -32,6 +33,13 @@ export function FieldInput({ field, content, set }: FieldInputProps) {
   }
   if (field.kind === "picture" || field.kind === "pictures") {
     return <PictureField field={field} value={value as Picture | Picture[] | null} set={set} />;
+  }
+  if (field.kind === "slider") {
+    return (
+      <div data-field={field.path}>
+        <Slider label={field.label} min={field.min} max={field.max} value={value as number} onChange={(next) => set(field.path, next)} />
+      </div>
+    );
   }
   if (field.kind === "rows") {
     return <RowsField field={field} value={value as Record<string, string>[]} set={set} />;
@@ -102,18 +110,23 @@ interface PictureFieldProps {
 
 function PictureField({ field, value, set }: PictureFieldProps) {
   const [problem, setProblem] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const single = field.kind === "picture" ? field : null;
   const pictures = Array.isArray(value) ? value : value ? [value] : [];
   const many = field.kind === "pictures";
   const save = (next: Picture[]) => set(field.path, many ? next : (next[0] ?? null));
 
   const load = async (file: File | undefined, at: number) => {
     if (!file) return;
+    setBusy(true);
     try {
-      const picture = await new PictureShrinker().shrink(file, pictures[at]?.alt ?? "");
+      const picture = await new PictureShrinker().shrink(file, pictures[at]?.alt ?? "", single?.portrait);
       setProblem(null);
       save(at < pictures.length ? pictures.map((old, i) => (i === at ? picture : old)) : [...pictures, picture]);
     } catch (error) {
       setProblem((error as Error).message);
+    } finally {
+      setBusy(false);
     }
   };
   const chooser = (label: string, at: number) => (
@@ -138,27 +151,38 @@ function PictureField({ field, value, set }: PictureFieldProps) {
         <div key={i} className={styles.picture}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={picture.src} alt="" />
-          <label>
-            Describe it for people who can&apos;t see it
-            <input
-              type="text"
-              value={picture.alt}
-              onChange={(event) =>
-                save(pictures.map((old, at) => (at === i ? { ...old, alt: event.target.value } : old)))
-              }
-            />
-          </label>
+          {single?.decorative ? null : (
+            <label>
+              Describe it for people who can&apos;t see it
+              <input
+                type="text"
+                value={picture.alt}
+                onChange={(event) =>
+                  save(pictures.map((old, at) => (at === i ? { ...old, alt: event.target.value } : old)))
+                }
+              />
+            </label>
+          )}
           <div className={styles.row}>
             {chooser("Replace", i)}
             {many || field.optional ? (
               <button type="button" className={styles.remove} onClick={() => save(pictures.filter((_, at) => at !== i))}>
-                Remove
+                {single?.original ? "Bring back the original" : "Remove"}
               </button>
             ) : null}
           </div>
         </div>
       ))}
-      {room ? chooser(many ? "Add a picture" : "Upload a picture", pictures.length) : null}
+      {single?.original && !pictures.length ? (
+        <div className={styles.picture}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={single.original} alt="" />
+          <div className={styles.row}>{chooser("Replace", 0)}</div>
+        </div>
+      ) : room ? (
+        chooser(many ? "Add a picture" : "Upload a picture", pictures.length)
+      ) : null}
+      {busy ? <p role="status" className={styles.working}>Getting your picture ready…</p> : null}
       {problem ? <p role="alert" className={styles.problem}>{problem}</p> : null}
       {field.help ? <small>{field.help}</small> : null}
     </div>

@@ -30,12 +30,19 @@ export class EditorApi {
   }
 
   /** Puts new pictures in the store, then saves everything as one commit. */
-  async publish(draft: SiteContent, base: string): Promise<{ commit: string; content: SiteContent }> {
+  async publish(
+    draft: SiteContent,
+    base: string,
+    onPicture: (done: number, total: number) => void = () => {},
+  ): Promise<{ commit: string; content: SiteContent }> {
     const stored = new Map<string, string>();
-    for (const data of this.newPictures(draft)) {
+    const pictures = this.newPictures(draft);
+    for (const data of pictures) {
+      onPicture(stored.size, pictures.length);
       const { src } = await this.call<{ src: string }>("image", { data: data.slice(DATA.length) });
       stored.set(data, src);
     }
+    onPicture(stored.size, pictures.length);
     const content = this.swap(draft, (text) => stored.get(text) ?? text);
     const { commit } = await this.call<{ commit: string }>("publish", { content, base });
     return { commit, content };

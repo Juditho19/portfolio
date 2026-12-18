@@ -83,6 +83,20 @@
       "top": "Back to top"
     }
   },
+  "portraits": {
+    "hero": null,
+    "heroScroll": null,
+    "heroSize": 100,
+    "heroShift": 0,
+    "dial": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
   "projects": [
     {
       "slug": "optimal-healthcare",

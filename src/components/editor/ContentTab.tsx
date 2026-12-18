@@ -1,17 +1,18 @@
-import { useEffect, useRef, useState } from "react";
-import { blankItem, move, type FieldGroup } from "@/modules/editor";
+import { useRef, useState } from "react";
+import { blankItem, isPictureField, move, type FieldGroup } from "@/modules/editor";
 import type { SiteContent } from "@/types";
 import { FieldInput, type SetField } from "./FieldInput";
 import styles from "./editor.module.css";
+import { useTarget, type Target } from "./useTarget";
 
 interface ContentTabProps {
   groups: FieldGroup[];
   content: SiteContent;
-  target: { group: string; field: string; turn: number } | null;
+  target: Target | null;
   set: SetField;
 }
 
-/** Every text, link and picture, one fold for each part of the page. */
+/** Every text and link, one fold for each part of the page. Pictures have their own tab. */
 export function ContentTab({ groups, content, target, set }: ContentTabProps) {
   const [openGroup, setOpenGroup] = useState<string | null>(target?.group ?? null);
   const [seen, setSeen] = useState(target?.turn ?? 0);
@@ -23,12 +24,7 @@ export function ContentTab({ groups, content, target, set }: ContentTabProps) {
     setOpenGroup(target.group);
   }
 
-  useEffect(() => {
-    if (!target) return;
-    const place = list.current?.querySelector<HTMLElement>(`[data-field="${target.field}"]`);
-    place?.scrollIntoView({ block: "center" });
-    place?.querySelector<HTMLElement>("input, textarea, button, select")?.focus({ preventScroll: true });
-  }, [target]);
+  useTarget(list, target);
 
   const add = (name: "projects" | "services" | "testimonials") => {
     const item = name === "projects"
@@ -56,7 +52,7 @@ export function ContentTab({ groups, content, target, set }: ContentTabProps) {
             {shown ? (
               <div className={styles.fields}>
                 {group.item ? <ItemTools item={group.item} content={content} set={set} onMoved={setOpenGroup} /> : null}
-                {group.fields.map((field) => (
+                {group.fields.filter((field) => group.item || !isPictureField(field)).map((field) => (
                   <FieldInput key={field.path} field={field} content={content} set={set} />
                 ))}
               </div>

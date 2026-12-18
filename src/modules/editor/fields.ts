@@ -5,7 +5,16 @@ export type Field = { path: string; label: string; help?: string } & (
   | { kind: "text" | "long" | "link" | "caps" | "shown" }
   /** One entry per line. */
   | { kind: "lines" }
-  | { kind: "picture"; optional?: boolean }
+  | {
+      kind: "picture"; optional?: boolean;
+      /** What stands there while no picture is chosen. */
+      original?: string;
+      /** Cut to the shape of the hero portrait when it is uploaded. */
+      portrait?: boolean;
+      /** Not read out to anyone, so it needs no description. */
+      decorative?: boolean;
+    }
+  | { kind: "slider"; min: number; max: number }
   | { kind: "pictures"; most: number }
   | { kind: "choice"; options: { value: string; label: string }[] }
   | { kind: "rows"; add: string; blank: Record<string, string>; columns: { key: string; label: string; link?: boolean }[] }
@@ -40,11 +49,28 @@ const projectFields = (project: Project, at: string): Field[] => [
   },
 ];
 
+/** Pictures, and the controls that belong to them, live in a tab of their own. */
+export const isPictureField = ({ kind }: Field) => kind === "picture" || kind === "pictures" || kind === "slider";
+
+const FRAMES = "/frames/mobile/";
+/** The originals on the dial, in the order they ride it. */
+const DIAL_ORIGINALS = ["001", "012", "018", "024", "030", "006"];
+
 /** Everything that can be edited, grouped the way it stands on the page. */
 export const fieldGroups = (content: SiteContent): FieldGroup[] => [
   {
     id: "hero", title: "Hero",
     fields: [
+      {
+        kind: "picture", path: "portraits.hero", label: "Hero portrait", optional: true, portrait: true, original: `${FRAMES}001.webp`,
+        help: "A photo with its background removed (a transparent PNG) stands best in front of your name. Any photo works. Your own photo takes the place of the moving smile",
+      },
+      {
+        kind: "picture", path: "portraits.heroScroll", label: "Second hero portrait", optional: true, portrait: true, decorative: true,
+        help: "Fades in as people scroll. Try the same pose with a smile. Needs your own photo above",
+      },
+      { kind: "slider", path: "portraits.heroSize", label: "Portrait size", min: 60, max: 130 },
+      { kind: "slider", path: "portraits.heroShift", label: "Move it left or right", min: -30, max: 30 },
       field("caps", "heroLines.0", "Giant name"),
       field("caps", "heroLines.1", "Second line"),
       field("text", "identity.role", "Job title"),
@@ -98,7 +124,7 @@ export const fieldGroups = (content: SiteContent): FieldGroup[] => [
     id: "about", title: "About me",
     fields: [
       field("text", "copy.about.title", "Title"),
-      { kind: "picture", path: "about.photo", label: "Photo", optional: true, help: "Takes the place of the smiling portrait" },
+      { kind: "picture", path: "about.photo", label: "Photo", optional: true, original: `${FRAMES}001.webp`, help: "Takes the place of the portrait that smiles" },
       field("text", "copy.about.play", "Label on the portrait"),
       field("lines", "about.bio", "About text", "One paragraph per line. The first is set large"),
       {
@@ -115,9 +141,13 @@ export const fieldGroups = (content: SiteContent): FieldGroup[] => [
     fields: [
       field("text", "copy.services.title", "Title"),
       field("text", "copy.services.action", "Button"),
-      { kind: "picture", path: "dialScreens.0", label: "First picture on the dial" },
-      { kind: "picture", path: "dialScreens.1", label: "Second picture on the dial" },
-      { kind: "picture", path: "dialScreens.2", label: "Third picture on the dial" },
+      { kind: "picture", path: "dialScreens.0", label: "First screen on the dial", decorative: true },
+      { kind: "picture", path: "dialScreens.1", label: "Second screen on the dial", decorative: true },
+      { kind: "picture", path: "dialScreens.2", label: "Third screen on the dial", decorative: true },
+      ...DIAL_ORIGINALS.map((frame, i): Field => ({
+        kind: "picture", path: `portraits.dial.${i}`, label: `Portrait ${i + 1} on the dial`,
+        optional: true, decorative: true, original: `${FRAMES}${frame}.webp`,
+      })),
     ],
   },
   ...content.services.map((service, index): FieldGroup => ({

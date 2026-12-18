@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, type CSSProperties } from "react";
 import { ButtonLink } from "@/components/shared/ButtonLink";
 import { useMotion } from "@/components/shared/motion";
-import { edit, useSite } from "@/components/site/SiteContext";
+import { edit, editPicture, useSite } from "@/components/site/SiteContext";
 import type { Placed } from "@/modules/content";
 import { PointerTilt } from "@/modules/motion";
 import { ViewProgress } from "@/modules/scroll";
@@ -31,7 +31,7 @@ export function ProjectCard({ project }: { project: Placed<Project> }) {
     <li ref={ref} className={styles.slot} data-kind={kind} data-screens={screens.length > 0}>
       <article className={styles.card}>
         {screens.length ? (
-          <div className={styles.screens} {...edit(`${path}.screens`)} style={{ "--last": screens.length - 1 } as CSSProperties}>
+          <div className={styles.screens} {...editPicture(`${path}.screens`)} style={{ "--last": screens.length - 1 } as CSSProperties}>
             {screens.map((screen, i) => (
               <Image
                 key={`${i}-${screen.src.slice(0, 80)}`}

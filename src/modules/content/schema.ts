@@ -97,6 +97,16 @@ export const siteSchema = z.object({
     }),
     footer: z.object({ top: line }),
   }),
+  /** Pictures that take the place of the moving portrait. null keeps the original. */
+  portraits: z.object({
+    hero: picture.nullable(),
+    /** Fades in over the first one as the page scrolls. */
+    heroScroll: picture.nullable(),
+    heroSize: percent(60, 130),
+    heroShift: percent(-30, 30),
+    /** The portraits that ride the dial, two for each of its three screens. */
+    dial: z.array(picture.nullable()).length(6),
+  }),
   projects: z.array(project).max(40).refine(
     (list) => new Set(list.map((item) => item.slug)).size === list.length, "Two projects share a name",
   ),

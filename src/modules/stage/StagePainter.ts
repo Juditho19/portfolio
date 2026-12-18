@@ -25,6 +25,8 @@ export class StagePainter implements Destroyable {
   private surname!: LivingWord;
   private field!: Swatch;
   private panel!: Swatch;
+  private size = 1;
+  private shift = 0;
   private readonly observer: ResizeObserver;
   private width = 0;
   private height = 0;
@@ -34,6 +36,7 @@ export class StagePainter implements Destroyable {
     private readonly loader: IFrameLoader,
     private readonly frameCount: number,
     look: HeroLook,
+    private readonly spot: HTMLElement | null,
     onResize: () => void,
   ) {
     const context = canvas.getContext("2d", { alpha: false });
@@ -48,7 +51,9 @@ export class StagePainter implements Destroyable {
     this.observer.observe(canvas);
   }
 
-  dress({ lines, field, panel }: HeroLook): void {
+  dress({ lines, field, panel, size, shift }: HeroLook): void {
+    this.size = size;
+    this.shift = shift;
     this.name = new LivingWord(lines[0]);
     this.surname = new LivingWord(lines[1]);
     this.field = field;
@@ -142,15 +147,22 @@ export class StagePainter implements Destroyable {
     const image = this.loader.nearest(Math.round(clamp(state.smile * last + turn, 0, last)));
     if (!image) return;
 
-    const { naturalWidth, naturalHeight } = image as HTMLImageElement;
+    const { width: imageWidth, height: imageHeight } = image as HTMLImageElement | HTMLCanvasElement;
     const arrive = easeOut(clamp(entrance * 1.15));
     const closer = 1 + pointer.energy * 0.012;
-    const height = state.portraitHeight * this.height * closer;
-    const width = (height * naturalWidth) / naturalHeight;
-    const free = state.portraitX * this.width - width / 2 + lean.x * DEPTH.portrait;
+    const full = state.portraitHeight * this.height * closer;
+    const height = full * this.size;
+    const width = (height * imageWidth) / imageHeight;
+    const free = (state.portraitX + this.shift) * this.width - width / 2 + lean.x * DEPTH.portrait;
     // At the edge she stays against it, because the photograph ends there.
     const left = lerp(free, this.width - width, state.toEdge);
-    const top = state.portraitTop * this.height + lean.y * 14 + 7;
+    // A smaller or larger picture keeps standing on the same ground.
+    const top = state.portraitTop * this.height + full - height + lean.y * 14 + 7;
     this.context.drawImage(image, lerp(-width, left, arrive), top, width, height);
+    if (this.spot && document.documentElement.dataset.editing) {
+      Object.assign(this.spot.style, {
+        left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px`, translate: "none",
+      });
+    }
   }
 }

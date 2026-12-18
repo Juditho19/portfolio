@@ -33,6 +33,9 @@ export interface PointerState {
 
 /** What Judith can change while the stage is running. */
 export interface HeroLook {
+  /** How large she stands, 1 as drawn, and how far she is moved, as a share of the stage. */
+  size: number;
+  shift: number;
   lines: [string, string];
   field: Swatch;
   panel: Swatch;
@@ -49,6 +52,10 @@ export interface HeroStageOptions {
   /** Tall element whose scroll distance drives the stage. */
   track: HTMLElement;
   frames: FrameSet;
+  /** One or two pictures that take the place of the frames. Empty keeps them. */
+  photos: string[];
+  /** Laid over the portrait while it moves, so the editor can tell when it is clicked. */
+  spot: HTMLElement | null;
   look: HeroLook;
 }
 

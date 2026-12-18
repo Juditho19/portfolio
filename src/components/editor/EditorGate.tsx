@@ -31,6 +31,8 @@ export function EditorGate({ published, onDraft }: EditorGateProps) {
   const [open, setOpen] = useState(false);
   /** Stays mounted once opened, so closing the panel keeps the draft on the page. */
   const [started, setStarted] = useState(false);
+  /** The preview and the publishing show have controls of their own. */
+  const [showing, setShowing] = useState(false);
   const [note, setNote] = useState<string | null>(null);
 
   useEffect(() => {
@@ -71,6 +73,7 @@ export function EditorGate({ published, onDraft }: EditorGateProps) {
   }, []);
 
   const close = useCallback(() => setOpen(false), []);
+  const reopen = useCallback(() => setOpen(true), []);
   const leave = useCallback(() => {
     setOpen(false);
     setStarted(false);
@@ -86,7 +89,7 @@ export function EditorGate({ published, onDraft }: EditorGateProps) {
           <button type="button" onClick={() => setNote(null)}>Close</button>
         </p>
       ) : null}
-      {allowed && !open ? (
+      {allowed && !open && !showing ? (
         <button
           type="button"
           aria-label="Edit the site"
@@ -104,7 +107,7 @@ export function EditorGate({ published, onDraft }: EditorGateProps) {
       ) : null}
       {started ? (
         <Suspense fallback={null}>
-          <Editor published={published} open={open} demo={DEMO} onDraft={onDraft} onClose={close} onLeave={leave} />
+          <Editor published={published} open={open} demo={DEMO} onDraft={onDraft} onShowing={setShowing} onClose={close} onOpen={reopen} onLeave={leave} />
         </Suspense>
       ) : null}
     </div>

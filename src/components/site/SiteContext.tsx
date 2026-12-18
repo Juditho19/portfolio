@@ -29,3 +29,6 @@ export function useSite(): Site {
 
 /** Marks an element with its place in site.json, so a click on it opens the right field. */
 export const edit = (path: string) => ({ "data-edit": path });
+
+/** The same for a picture, which also gets a "Change picture" label while editing. */
+export const editPicture = (path: string) => ({ "data-edit": path, "data-picture": "" });

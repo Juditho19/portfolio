@@ -12,6 +12,8 @@ const PANEL_LEAVES = 0.2;
 export function useHeroStage(
   track: RefObject<HTMLElement | null>,
   canvas: RefObject<HTMLCanvasElement | null>,
+  spot: RefObject<HTMLElement | null>,
+  photos: string[],
   frames: FrameManifest,
   look: HeroLook,
 ) {
@@ -46,6 +48,8 @@ export function useHeroStage(
         canvas: canvas.current,
         track: root,
         frames: large.matches ? frames.desktop : frames.mobile,
+        photos,
+        spot: spot.current,
         look: latest.current,
       });
       stage = current;
@@ -71,7 +75,7 @@ export function useHeroStage(
       stage?.destroy();
       running.current = null;
     };
-  }, [track, canvas, frames]);
+  }, [track, canvas, spot, photos, frames]);
 
   return { playing, panelGone };
 }

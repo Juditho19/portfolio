@@ -19,12 +19,13 @@ Project rules are in `CLAUDE.md`, the plan in `docs/PLAN.md` and reusable prompt
 
 1. Double-click **Judith** at the top (double-tap on a phone) and sign in with GitHub. Only the account `Juditho19` is let in.
 2. Press the pencil, bottom right.
-3. Click anything on the page, or use the panel: **Content** for texts, links, pictures, projects and services; **Sections** to move, hide or restyle a section; **Design** for colors, fonts, text size and corners.
-4. Press **Publish**. It saves one commit to this repository, and the host rebuilds the site in a minute or two.
+3. Click anything on the page, or use the panel: **Text** for words, links, projects and services; **Pictures** for every picture, the hero portrait included; **Sections** to move, hide or restyle a section; **Design** for colors, fonts, text size and corners.
+4. Press **Save**. The tools disappear and you see the finished page. Only you can see it, in this browser.
+5. Press **Publish**, or **Keep editing**. Publish saves one commit to this repository, and Vercel rebuilds the site in a minute or two. The letters fill up while you wait and turn to LIVE when visitors can see the change.
 
 Until you publish, changes are a draft in your own browser. Undo, Redo and Discard work on the draft. To go back to an older published version, revert its commit on GitHub.
 
-Everything the pencil changes is in `src/content/site.json`, checked by `src/modules/content/schema.ts`. You can edit that file by hand too. Uploaded pictures are kept in the Vercel Blob store `portfolio-pictures`, not in this repository. Publishing never deletes an old one, so earlier versions of the site keep their pictures; clear out unused ones in Vercel under Storage. The moving portrait in the hero is not editable from the page.
+Everything the pencil changes is in `src/content/site.json`, checked by `src/modules/content/schema.ts`. You can edit that file by hand too. Uploaded pictures are kept in the Vercel Blob store `portfolio-pictures`, not in this repository. Publishing never deletes an old one, so earlier versions of the site keep their pictures; clear out unused ones in Vercel under Storage. Your own hero photo takes the place of the moving frames in `public/frames`, which stay there: "Bring back the original" returns to them.
 
 ## Set up editing (once)
 

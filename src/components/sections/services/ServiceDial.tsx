@@ -3,7 +3,7 @@
 import { useCallback, useRef, useState, type CSSProperties } from "react";
 import { ButtonLink } from "@/components/shared/ButtonLink";
 import { useMotion } from "@/components/shared/motion";
-import { edit, useSite } from "@/components/site/SiteContext";
+import { edit, editPicture, useSite } from "@/components/site/SiteContext";
 
 import { ViewProgress } from "@/modules/scroll";
 import { dialCards } from "./cards";
@@ -36,7 +36,7 @@ export function ServiceDial() {
     window.scrollTo({ top: top + (distance * index) / Math.max(1, last), behavior: "smooth" });
   };
 
-  const cards = dialCards(content.dialScreens(), services.length);
+  const cards = dialCards(content.dialScreens(), content.portraits().dial, services.length);
 
   return (
     <section
@@ -53,8 +53,8 @@ export function ServiceDial() {
             <div key={i} className={styles.arm} style={{ "--i": i } as CSSProperties}>
               <div
                 className={styles.card}
-                style={card.kind === "portrait" ? { background: `var(--color-${card.ground})` } : undefined}
-                {...(card.kind === "screen" ? edit(card.path) : {})}
+                style={card.ground ? { background: `var(--color-${card.ground})` } : undefined}
+                {...editPicture(card.path)}
                 onClick={() => show(Math.floor(i / CARDS_PER_SERVICE))}
               >
                 {/* Small, already compressed pictures: the image service would add nothing. */}

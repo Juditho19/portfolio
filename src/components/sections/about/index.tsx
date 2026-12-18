@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { SmileCanvas } from "@/components/shared/SmileCanvas";
-import { edit, useSite } from "@/components/site/SiteContext";
+import { edit, editPicture, useSite } from "@/components/site/SiteContext";
 import type { Swatch } from "@/types";
 import styles from "./about.module.css";
 
@@ -15,7 +15,7 @@ export function AboutSection() {
 
   return (
     <section id="about" aria-labelledby="about-title" className={styles.section}>
-      <figure className={styles.picture} {...edit("about.photo")}>
+      <figure className={styles.picture} {...editPicture("about.photo")}>
         {about.photo ? (
           // Her own upload, already small: the image service would add nothing.
           // eslint-disable-next-line @next/next/no-img-element

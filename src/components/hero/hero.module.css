@@ -57,14 +57,27 @@
   top: calc(max(5.5rem, 12.5%) + min(22vw, 59vh, 110vh - 33rem) * 0.8);
   font-size: min(6.4vw, 16vh, 34vh - 10rem);
 }
-.still img {
+.still img,
+.spot {
   position: absolute;
-  top: 14%;
-  left: 55.5%;
+  top: calc(14% + 86% * (1 - var(--size, 1)));
+  left: calc(55.5% + var(--shift, 0%));
   width: auto;
   max-width: none;
-  height: 86%;
+  height: calc(86% * var(--size, 1));
   translate: -50% 0;
+}
+/* Only there for the pencil: shows where a click changes the portrait. */
+.spot {
+  aspect-ratio: 720 / 1090;
+  pointer-events: none;
+}
+:global([data-editing]) .spot {
+  pointer-events: auto;
+}
+/* Below her face. */
+:global([data-editing]) .spot::after {
+  top: 76% !important;
 }
 
 .words {
@@ -147,10 +160,11 @@
     left: 5%;
     font-size: 14vw;
   }
-  .still img {
-    top: 47.5%;
-    left: 64%;
-    height: 43%;
+  .still img,
+  .spot {
+    top: calc(47.5% + 43% * (1 - var(--size, 1)));
+    left: calc(64% + var(--shift, 0%));
+    height: calc(43% * var(--size, 1));
   }
   .words {
     --button: var(--on-hero-panel);

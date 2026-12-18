@@ -23,6 +23,16 @@ async function openEditor(page: Page) {
   await expect(panel(page).getByText("Edit your site")).toBeVisible({ timeout: 15_000 });
 }
 
+/** Save shows the preview; Publish stands there. */
+async function saveAndPublish(page: Page) {
+  await panel(page).getByRole("button", { name: "Save", exact: true }).click();
+  const preview = page.getByRole("region", { name: "Preview", exact: true });
+  await expect(preview).toBeVisible();
+  await preview.getByRole("button", { name: "Publish" }).click();
+}
+
+const show = (page: Page) => page.getByRole("dialog");
+
 test.beforeEach(async ({ request }) => {
   await request.get(`${GITHUB}/reset`);
 });
@@ -111,8 +121,8 @@ test("clicking a text opens its field, and Publish saves it as one commit", asyn
   await expect(page.locator("#work h3", { hasText: "Quiz app" })).toHaveCount(1);
   await expect(panel(page).getByRole("button", { name: "Replace" })).toBeVisible();
 
-  await panel(page).getByRole("button", { name: "Publish" }).click();
-  await expect(panel(page).getByText(/Your site is being updated/)).toBeVisible({ timeout: 15_000 });
+  await saveAndPublish(page);
+  await expect(show(page).getByText("Putting your new version together")).toBeVisible({ timeout: 15_000 });
 
   const { commits, files, pictures } = await (await request.get(`${GITHUB}/commits`)).json();
   expect(commits).toHaveLength(2);
@@ -128,7 +138,7 @@ test("an unsafe link is never published", async ({ page, request }) => {
   await openEditor(page);
   await panel(page).getByRole("button", { name: /^Project: Optimal/ }).click();
   await panel(page).getByLabel("Link to the site").fill("javascript:alert(1)");
-  await panel(page).getByRole("button", { name: "Publish" }).click();
+  await panel(page).getByRole("button", { name: "Save", exact: true }).click();
   await expect(panel(page).getByText(/Link to the site: Start with https/)).toBeVisible();
   expect((await (await request.get(`${GITHUB}/commits`)).json()).commits).toHaveLength(1);
 
@@ -146,7 +156,7 @@ test("a change made elsewhere is not overwritten without asking", async ({ page,
   await page.locator("h1").click();
   await panel(page).getByLabel("Job title").fill("My version");
   await request.get(`${GITHUB}/elsewhere`);
-  await panel(page).getByRole("button", { name: "Publish" }).click();
+  await saveAndPublish(page);
   await expect(panel(page).getByText("The live site changed since you started this draft.")).toBeVisible({ timeout: 15_000 });
   await panel(page).getByRole("button", { name: "Drop my draft" }).click();
   await expect(page.locator("h1")).toContainText("Changed elsewhere");
@@ -166,4 +176,66 @@ test("a draft survives a reload, and signing out removes the pencil", async ({ p
   await page.reload();
   await page.waitForTimeout(800);
   await expect(pencil(page)).toHaveCount(0);
+});
+
+test("every picture on the page opens its own control, the hero too", async ({ page }) => {
+  desktopOnly(page);
+  await openEditor(page);
+  const pictures = await page.locator("[data-picture]").evaluateAll((all) => all.map((item) => item.dataset.edit));
+  expect(new Set(pictures).size).toBeGreaterThanOrEqual(12);
+  expect(pictures).toContain("portraits.hero");
+  await panel(page).getByRole("tab", { name: "Pictures" }).click();
+  for (const path of new Set(pictures)) {
+    await expect(panel(page).locator(`[data-field="${path}"] input[type="file"]`).first(), path).toBeAttached();
+  }
+
+  await panel(page).getByRole("tab", { name: "Design" }).click();
+  await page.mouse.click(700, 500);
+  const hero = panel(page).locator('[data-field="portraits.hero"]');
+  await expect(hero).toBeVisible();
+  await hero.locator('input[type="file"]').setInputFiles("public/frames/mobile/049.webp");
+  await expect(hero.getByRole("button", { name: "Bring back the original" })).toBeVisible();
+  await expect(page.locator("#top img")).toHaveAttribute("src", /^data:image\/webp/);
+  await hero.getByRole("button", { name: "Bring back the original" }).click();
+  await expect(page.locator("#top img")).toHaveAttribute("src", /frames/);
+});
+
+test("Save shows a preview that nobody else gets", async ({ page, request, browser }) => {
+  desktopOnly(page);
+  await openEditor(page);
+  await page.locator("h1").click();
+  await panel(page).getByLabel("Job title").fill("Only in the preview");
+  await panel(page).getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.getByRole("region", { name: "Preview", exact: true })).toContainText("Only you can see it");
+  await expect(panel(page)).toHaveCount(0);
+  await expect(page.locator("html")).not.toHaveAttribute("data-editing");
+  await expect(page.locator("h1")).toContainText("Only in the preview");
+  expect((await (await request.get(`${GITHUB}/commits`)).json()).commits).toHaveLength(1);
+
+  const visitor = await browser.newPage();
+  await visitor.goto(new URL("/", page.url()).href);
+  await expect(visitor.locator("h1")).not.toContainText("Only in the preview");
+  await visitor.close();
+
+  await page.getByRole("button", { name: "Keep editing" }).click();
+  await expect(panel(page)).toBeVisible();
+});
+
+test("the publishing show ends when the new version is out", async ({ page, request }) => {
+  desktopOnly(page);
+  let live: string | null = null;
+  await page.route("**/api/editor/version", (route) => route.fulfill({ json: { commit: live } }));
+  await openEditor(page);
+  await page.locator("h1").click();
+  await panel(page).getByLabel("Job title").fill("New role");
+  await saveAndPublish(page);
+  await expect(show(page)).toBeVisible();
+  await show(page).getByRole("button", { name: "Continue in the background" }).click({ timeout: 15_000 });
+  await expect(show(page)).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Publishing" })).toBeVisible();
+  live = (await (await request.get(`${GITHUB}/commits`)).json()).commits.at(-1).sha;
+  await expect(show(page).getByText("Your changes are live")).toBeVisible({ timeout: 15_000 });
+  await show(page).getByRole("button", { name: "See my site" }).click();
+  await expect(show(page)).toHaveCount(0);
+  await expect(pencil(page)).toBeVisible({ timeout: 15_000 });
 });

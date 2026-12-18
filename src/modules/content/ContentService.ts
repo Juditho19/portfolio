@@ -38,6 +38,10 @@ export class ContentService {
     return this.visible("testimonials", this.content.testimonials);
   }
 
+  portraits() {
+    return this.content.portraits;
+  }
+
   dialScreens() {
     return this.content.dialScreens;
   }
