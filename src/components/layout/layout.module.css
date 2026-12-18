@@ -136,13 +136,21 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 2rem;
-  padding: 0.75rem var(--spacing-gutter);
+  gap: 0.75rem 2rem;
+  padding: 1.25rem var(--spacing-gutter);
   background: var(--color-night);
   color: var(--color-linen);
   font-size: 1rem;
 }
-.footer a {
+.credit {
+  --button: var(--color-beige);
+  --on-button: var(--color-night);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.footer .top {
   display: flex;
   min-height: 2.75rem;
   align-items: center;

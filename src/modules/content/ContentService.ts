@@ -54,6 +54,10 @@ export class ContentService {
     return this.content.contactLinks.find((link) => link.kind === kind)?.href;
   }
 
+  credit() {
+    return this.content.credit;
+  }
+
   bookingUrl() {
     return this.content.bookingUrl;
   }

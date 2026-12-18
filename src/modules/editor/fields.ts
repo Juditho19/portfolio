@@ -91,6 +91,9 @@ export const fieldGroups = (content: SiteContent): FieldGroup[] => [
       field("text", "copy.nav.services", "Menu: services"),
       field("text", "copy.nav.contact", "Menu: contact"),
       field("text", "copy.footer.top", "Footer link"),
+      field("text", "credit.label", "Creator: words before the button"),
+      field("text", "credit.name", "Creator: button", "Leave empty to hide it"),
+      field("link", "credit.href", "Creator: button opens"),
     ],
   },
   {

@@ -255,6 +255,11 @@
       "href": "https://www.linkedin.com/in/judith-onyejekwe/"
     }
   ],
+  "credit": {
+    "label": "Portfolio created by",
+    "name": "@Bagsgraphics",
+    "href": "https://bagsgraphics.vercel.app"
+  },
   "bookingUrl": "https://wa.me/2347040407760",
   "sections": [
     {

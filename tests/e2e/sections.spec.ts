@@ -46,3 +46,12 @@ test("a topic writes the message that will be sent", async ({ page }) => {
   const link = page.getByRole("link", { name: /Send on WhatsApp/ });
   await expect(link).toHaveAttribute("href", /text=Hi%20Judith.*full-time%20role/);
 });
+
+test("the footer credits the creator with a button to their site", async ({ page }) => {
+  const { name, href } = siteContent.credit;
+  test.skip(!name, "the credit is hidden");
+  await page.goto("/");
+  const link = page.getByRole("contentinfo").getByRole("link", { name });
+  await expect(link).toHaveAttribute("href", href);
+  await expect(link).toHaveAttribute("target", "_blank");
+});

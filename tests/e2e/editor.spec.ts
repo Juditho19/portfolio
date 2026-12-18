@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { zipSync } from "fflate";
-import siteContent from "../../src/content/site.json";
 import { PICTURE_HOST } from "../../src/modules/storage/host";
 
 const GITHUB = "http://localhost:3999/__test";
@@ -119,7 +118,7 @@ test("clicking a text opens its field, and Publish saves it as one commit", asyn
   await panel(page).getByLabel("Show on the site").check();
   await panel(page).getByLabel("Title", { exact: true }).fill("Quiz app");
   await panel(page).locator('[data-field="projects.3.screens"] input[type="file"]')
-    .setInputFiles(`public${siteContent.dialScreens[0].src}`);
+    .setInputFiles("public/images/healthcare-home.webp");
   await expect(page.locator("#work h3", { hasText: "Quiz app" })).toHaveCount(1);
   await expect(panel(page).getByRole("button", { name: "Replace" })).toBeVisible();
 

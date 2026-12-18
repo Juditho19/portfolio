@@ -136,6 +136,10 @@ export const siteSchema = z.object({
   contactLinks: z.array(z.object({
     kind: z.enum(["email", "whatsapp", "github", "linkedin"]), label: line, href,
   })).max(8),
+  /** Who made the site. An empty name hides it. The default keeps it when an older open editor publishes. */
+  credit: z.object({ label: optionalLine, name: optionalLine, href }).default({
+    label: "Portfolio created by", name: "@Bagsgraphics", href: "https://bagsgraphics.vercel.app",
+  }),
   bookingUrl: href,
   sections: z.array(z.object({ id: sectionId, hidden: z.boolean() })).length(SECTION_IDS.length).refine(
     (list) => new Set(list.map((item) => item.id)).size === SECTION_IDS.length, "Each section appears once",
