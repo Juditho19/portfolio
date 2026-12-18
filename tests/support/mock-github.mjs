@@ -10,6 +10,7 @@ const PORT = Number(process.env.MOCK_PORT ?? 3999);
 const original = readFileSync(new URL("../../src/content/site.json", import.meta.url), "utf8");
 const sha = (text) => createHash("sha1").update(text).digest("hex");
 
+const stored = {};
 let person, files, commits, pictures, trees, codes;
 const reset = () => {
   person = "Juditho19";
@@ -44,7 +45,14 @@ createServer(async (request, response) => {
     return json({});
   }
 
+  // What was stored, for tests that show it on the page.
+  if (path.startsWith("/stored/")) {
+    const bytesOf = stored[path.slice(8)];
+    response.writeHead(bytesOf ? 200 : 404, { "Access-Control-Allow-Origin": "*", "Content-Type": path.endsWith(".webp") ? "image/webp" : "application/octet-stream" });
+    return response.end(bytesOf);
+  }
   if (path.startsWith("/blob")) {
+    stored[query.get("pathname")] = bytes;
     const name = query.get("pathname");
     pictures.push({ name, type: request.headers["x-content-type"], isWebp: bytes.subarray(8, 12).toString() === "WEBP" });
     const address = `https://tsvzwswfiizykycw.public.blob.vercel-storage.com/${name}`;

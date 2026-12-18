@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { PictureShrinker, read, type Field } from "@/modules/editor";
 import type { Picture, SiteContent } from "@/types";
 import { Slider } from "./controls";
+import { HeroField } from "./HeroField";
 import styles from "./editor.module.css";
 
 export type SetField = (path: string, value: unknown) => void;
@@ -34,6 +35,7 @@ export function FieldInput({ field, content, set }: FieldInputProps) {
   if (field.kind === "picture" || field.kind === "pictures") {
     return <PictureField field={field} value={value as Picture | Picture[] | null} set={set} />;
   }
+  if (field.kind === "hero") return <HeroField field={field} portraits={content.portraits} set={set} />;
   if (field.kind === "slider") {
     return (
       <div data-field={field.path}>
@@ -134,7 +136,7 @@ function PictureField({ field, value, set }: PictureFieldProps) {
       {label}
       <input
         type="file"
-        accept="image/*"
+        accept="image/*,.heic,.heif,.zip"
         onChange={(event) => {
           void load(event.target.files?.[0], at);
           event.target.value = "";

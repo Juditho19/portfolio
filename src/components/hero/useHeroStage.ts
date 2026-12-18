@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { createHeroStage } from "@/modules/stage";
-import type { FrameManifest, HeroLook, IHeroStage } from "@/types";
+import type { FrameManifest, HeroLook, HeroReel, IHeroStage } from "@/types";
 import { LARGE_FRAMES, STILL, UPRIGHT } from "./media";
 
 /** The last stretch of the scroll, where the stage folds into a card. */
@@ -14,6 +14,7 @@ export function useHeroStage(
   canvas: RefObject<HTMLCanvasElement | null>,
   spot: RefObject<HTMLElement | null>,
   photos: string[],
+  reel: HeroReel | null,
   frames: FrameManifest,
   look: HeroLook,
 ) {
@@ -44,11 +45,14 @@ export function useHeroStage(
       const root = track.current;
       root?.style.removeProperty("--fold");
       if (still.matches || !root || !canvas.current) return;
+      const size = large.matches ? "desktop" : "mobile";
+      const own = reel?.[large.matches ? "large" : "small"];
       const current = createHeroStage({
         canvas: canvas.current,
         track: root,
-        frames: large.matches ? frames.desktop : frames.mobile,
+        frames: own ? { ...frames[size], count: own.count } : frames[size],
         photos,
+        reel: own?.parts ?? [],
         spot: spot.current,
         look: latest.current,
       });
@@ -75,7 +79,7 @@ export function useHeroStage(
       stage?.destroy();
       running.current = null;
     };
-  }, [track, canvas, spot, photos, frames]);
+  }, [track, canvas, spot, photos, reel, frames]);
 
   return { playing, panelGone };
 }

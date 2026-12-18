@@ -25,7 +25,7 @@ Project rules are in `CLAUDE.md`, the plan in `docs/PLAN.md` and reusable prompt
 
 Until you publish, changes are a draft in your own browser. Undo, Redo and Discard work on the draft. To go back to an older published version, revert its commit on GitHub.
 
-Everything the pencil changes is in `src/content/site.json`, checked by `src/modules/content/schema.ts`. You can edit that file by hand too. Uploaded pictures are kept in the Vercel Blob store `portfolio-pictures`, not in this repository. Publishing never deletes an old one, so earlier versions of the site keep their pictures; clear out unused ones in Vercel under Storage. Your own hero photo takes the place of the moving frames in `public/frames`, which stay there: "Bring back the original" returns to them.
+Everything the pencil changes is in `src/content/site.json`, checked by `src/modules/content/schema.ts`. You can edit that file by hand too. Uploaded pictures are kept in the Vercel Blob store `portfolio-pictures`, not in this repository. Publishing never deletes an old one, so earlier versions of the site keep their pictures; clear out unused ones in Vercel under Storage. The hero portrait takes one photo, or a ZIP of numbered frames (JPG, PNG, WebP; several ZIPs at once are fine) that moves as people scroll. Frames with a removed background stand free, whole photos show as a card. Frames are stored as soon as they are uploaded, under an address nobody can guess, and shown to visitors only after you publish. Your own portrait takes the place of the moving frames in `public/frames`, which stay there: "Bring back the original" returns to them.
 
 ## Set up editing (once)
 

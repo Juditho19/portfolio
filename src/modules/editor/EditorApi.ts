@@ -1,4 +1,5 @@
-import type { SiteContent } from "@/types";
+import type { HeroReel, SiteContent } from "@/types";
+import type { Reel } from "./ReelMaker";
 
 const DATA = "data:image/webp;base64,";
 const WAIT_MS = 5000;
@@ -27,6 +28,33 @@ export class EditorApi {
 
   async signOut(): Promise<void> {
     await this.call("logout", {});
+  }
+
+  /** Stores a moving portrait right away: it is too large to wait in the draft. */
+  async storeReel({ large, small, poster }: Reel, onPart: (done: number, total: number) => void): Promise<HeroReel> {
+    const total = large.parts.length + small.parts.length + 1;
+    let done = 0;
+    const send = async <T>(work: Promise<T>) => {
+      const result = await work;
+      done += 1;
+      onPart(done, total);
+      return result;
+    };
+    const store = async (parts: Uint8Array<ArrayBuffer>[]) => {
+      const sources: string[] = [];
+      for (const part of parts) sources.push((await send(this.call<{ src: string }>("reel", part))).src);
+      return sources;
+    };
+    onPart(0, total);
+    const bytes = new Uint8Array(await poster.arrayBuffer());
+    const data = btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(""));
+    const { src } = await send(this.call<{ src: string }>("image", { data }));
+    const size = await createImageBitmap(poster);
+    return {
+      poster: { src, alt: "", width: size.width, height: size.height },
+      large: { count: large.count, parts: await store(large.parts) },
+      small: { count: small.count, parts: await store(small.parts) },
+    };
   }
 
   /** Puts new pictures in the store, then saves everything as one commit. */
@@ -80,10 +108,11 @@ export class EditorApi {
   }
 
   private async call<T>(name: string, body?: unknown): Promise<T> {
+    const raw = body instanceof Uint8Array;
     const answer = await fetch(`/api/editor/${name}`, {
       method: body ? "POST" : "GET",
-      headers: body ? { "Content-Type": "application/json" } : undefined,
-      body: body ? JSON.stringify(body) : undefined,
+      headers: body ? { "Content-Type": raw ? "application/octet-stream" : "application/json" } : undefined,
+      body: raw ? (body as Uint8Array<ArrayBuffer>) : body ? JSON.stringify(body) : undefined,
       cache: "no-store",
     });
     const data = await answer.json().catch(() => ({}));

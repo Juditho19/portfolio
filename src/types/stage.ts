@@ -54,6 +54,8 @@ export interface HeroStageOptions {
   frames: FrameSet;
   /** One or two pictures that take the place of the frames. Empty keeps them. */
   photos: string[];
+  /** Addresses of uploaded frames. They win over photos. */
+  reel: string[];
   /** Laid over the portrait while it moves, so the editor can tell when it is clicked. */
   spot: HTMLElement | null;
   look: HeroLook;

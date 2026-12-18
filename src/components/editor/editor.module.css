@@ -376,3 +376,27 @@
 :global([data-editing] [data-picture]:hover)::after {
   background: #a54424;
 }
+.progress {
+  display: grid;
+  gap: 8px;
+  min-height: 44px;
+}
+.progress progress {
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 99px;
+  appearance: none;
+  background: #e0d4c4;
+}
+.progress progress::-webkit-progress-bar {
+  background: #e0d4c4;
+}
+.progress progress::-webkit-progress-value {
+  border-radius: 99px;
+  background: #a54424;
+  transition: width 300ms;
+}
+.progress progress::-moz-progress-bar {
+  background: #a54424;
+}

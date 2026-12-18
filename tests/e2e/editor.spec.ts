@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { zipSync } from "fflate";
 import siteContent from "../../src/content/site.json";
 import { PICTURE_HOST } from "../../src/modules/storage/host";
 
@@ -193,7 +195,7 @@ test("every picture on the page opens its own control, the hero too", async ({ p
   await page.mouse.click(700, 500);
   const hero = panel(page).locator('[data-field="portraits.hero"]');
   await expect(hero).toBeVisible();
-  await hero.locator('input[type="file"]').setInputFiles("public/frames/mobile/049.webp");
+  await hero.getByLabel("Upload one photo").setInputFiles("public/frames/mobile/049.webp");
   await expect(hero.getByRole("button", { name: "Bring back the original" })).toBeVisible();
   await expect(page.locator("#top img")).toHaveAttribute("src", /^data:image\/webp/);
   await hero.getByRole("button", { name: "Bring back the original" }).click();
@@ -238,4 +240,46 @@ test("the publishing show ends when the new version is out", async ({ page, requ
   await show(page).getByRole("button", { name: "See my site" }).click();
   await expect(show(page)).toHaveCount(0);
   await expect(pencil(page)).toBeVisible({ timeout: 15_000 });
+});
+
+test("a zip of frames becomes the moving hero", async ({ page, request }) => {
+  desktopOnly(page);
+  await page.route(`https://${PICTURE_HOST}/**`, async (route) =>
+    route.fulfill({ response: await route.fetch({ url: `http://localhost:3999/stored${new URL(route.request().url()).pathname}` }) }),
+  );
+  const frames = Array.from({ length: 12 }, (_, i) => i + 1);
+  const zip = zipSync(Object.fromEntries([
+    // frame_10 has to come after frame_2, and the hidden copies a Mac adds do not count.
+    ...frames.map((n) => [`out/frame_${n}.webp`, new Uint8Array(readFileSync(`public/frames/mobile/${String(n * 4).padStart(3, "0")}.webp`))]),
+    ["__MACOSX/out/._frame_1.webp", new Uint8Array([1])],
+  ]));
+  await openEditor(page);
+  await panel(page).getByRole("tab", { name: "Pictures" }).click();
+  const hero = panel(page).locator('[data-field="portraits.hero"]');
+  await hero.locator("input[type=file]").first().setInputFiles({ name: "frames.zip", mimeType: "application/zip", buffer: Buffer.from(zip) });
+  await expect(hero.getByText("Your ZIP, 12 frames")).toBeVisible({ timeout: 30_000 });
+  await saveAndPublish(page);
+  await expect(show(page).getByText("Putting your new version together")).toBeVisible({ timeout: 15_000 });
+  const { files } = await (await request.get(`${GITHUB}/commits`)).json();
+  const { heroReel, hero: photo } = JSON.parse(files["src/content/site.json"].text).portraits;
+  expect(photo).toBeNull();
+  expect(heroReel.large.count).toBe(12);
+  expect(heroReel.large.parts[0]).toMatch(new RegExp(`^https://${PICTURE_HOST}/reels/[0-9a-f]{32}\\.reel$`));
+});
+
+test("a file that is no picture is explained, and a zip gives its first picture", async ({ page }) => {
+  desktopOnly(page);
+  await openEditor(page);
+  await panel(page).getByRole("tab", { name: "Pictures" }).click();
+  const photo = panel(page).locator('[data-field="about.photo"]');
+  const choose = (name: string, buffer: Buffer) =>
+    photo.locator("input[type=file]").first().setInputFiles({ name, mimeType: "image/jpeg", buffer });
+  await choose("scan.jpg", Buffer.from("%PDF-1.4 not a picture"));
+  await expect(photo.getByRole("alert")).toContainText("This is a PDF");
+  await choose("drawing.svg", Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300"/></svg>'));
+  await expect(photo.getByRole("button", { name: "Bring back the original" })).toBeVisible();
+  await expect(photo.getByRole("alert")).toHaveCount(0);
+  await photo.getByRole("button", { name: "Bring back the original" }).click();
+  await choose("photos.zip", Buffer.from(zipSync({ "a.webp": new Uint8Array(readFileSync("public/frames/mobile/001.webp")) })));
+  await expect(photo.locator("img")).toHaveAttribute("src", /^data:image\/webp/);
 });

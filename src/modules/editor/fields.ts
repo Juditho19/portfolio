@@ -14,6 +14,8 @@ export type Field = { path: string; label: string; help?: string } & (
       /** Not read out to anyone, so it needs no description. */
       decorative?: boolean;
     }
+  /** The portrait in the hero: the original, one photo, or a zip of frames. */
+  | { kind: "hero"; original: string }
   | { kind: "slider"; min: number; max: number }
   | { kind: "pictures"; most: number }
   | { kind: "choice"; options: { value: string; label: string }[] }
@@ -50,7 +52,7 @@ const projectFields = (project: Project, at: string): Field[] => [
 ];
 
 /** Pictures, and the controls that belong to them, live in a tab of their own. */
-export const isPictureField = ({ kind }: Field) => kind === "picture" || kind === "pictures" || kind === "slider";
+export const isPictureField = ({ kind }: Field) => ["hero", "picture", "pictures", "slider"].includes(kind);
 
 const FRAMES = "/frames/mobile/";
 /** The originals on the dial, in the order they ride it. */
@@ -61,13 +63,10 @@ export const fieldGroups = (content: SiteContent): FieldGroup[] => [
   {
     id: "hero", title: "Hero",
     fields: [
-      {
-        kind: "picture", path: "portraits.hero", label: "Hero portrait", optional: true, portrait: true, original: `${FRAMES}001.webp`,
-        help: "A photo with its background removed (a transparent PNG) stands best in front of your name. Any photo works. Your own photo takes the place of the moving smile",
-      },
+      { kind: "hero", path: "portraits.hero", label: "Hero portrait", original: `${FRAMES}001.webp` },
       {
         kind: "picture", path: "portraits.heroScroll", label: "Second hero portrait", optional: true, portrait: true, decorative: true,
-        help: "Fades in as people scroll. Try the same pose with a smile. Needs your own photo above",
+        help: "Fades in as people scroll. Only used together with one photo above, not with a ZIP",
       },
       { kind: "slider", path: "portraits.heroSize", label: "Portrait size", min: 60, max: 130 },
       { kind: "slider", path: "portraits.heroShift", label: "Move it left or right", min: -30, max: 30 },

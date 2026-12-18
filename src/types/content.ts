@@ -11,5 +11,7 @@ export type Testimonial = SiteContent["testimonials"][number];
 export type ContactLink = SiteContent["contactLinks"][number];
 export type SiteCopy = SiteContent["copy"];
 export type Design = SiteContent["design"];
+export type Portraits = SiteContent["portraits"];
+export type HeroReel = NonNullable<Portraits["heroReel"]>;
 export type ColorName = keyof Design["colors"];
 export type SectionId = SiteContent["sections"][number]["id"];

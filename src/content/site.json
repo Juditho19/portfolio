@@ -85,6 +85,7 @@
   },
   "portraits": {
     "hero": null,
+    "heroReel": null,
     "heroScroll": null,
     "heroSize": 100,
     "heroShift": 0,

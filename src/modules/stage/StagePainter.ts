@@ -6,8 +6,8 @@ const MAX_PIXEL_RATIO = 2;
 const LETTER_DELAY = 0.05;
 /** How far the layers shift for a pointer at the edge, in pixels. Near things move more. */
 const DEPTH = { portrait: 26, panel: -8, name: -14 };
-/** Frames she turns through as the pointer crosses the stage. */
-const TURN = 44;
+/** Share of the frames she turns through as the pointer crosses the stage. */
+const TURN = 0.46;
 /** Height kept free below the name for the role, line and buttons, in pixels. */
 const WORDS_HEIGHT = 245;
 
@@ -143,7 +143,7 @@ export class StagePainter implements Destroyable {
 
   private paintPortrait({ state, pointer, entrance }: StageMoment, lean: { x: number; y: number }): void {
     const last = this.frameCount - 1;
-    const turn = lean.x * TURN;
+    const turn = lean.x * TURN * last;
     const image = this.loader.nearest(Math.round(clamp(state.smile * last + turn, 0, last)));
     if (!image) return;
 

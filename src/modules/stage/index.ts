@@ -1,4 +1,4 @@
-import { FrameLoader, PhotoLoader, ScrollTimeline } from "@/modules/scroll";
+import { FrameLoader, PhotoLoader, ReelLoader, ScrollTimeline } from "@/modules/scroll";
 import type { CreateHeroStage } from "@/types";
 import { CameraScore, TALL, WIDE } from "./CameraScore";
 import { HeroStage } from "./HeroStage";
@@ -9,10 +9,14 @@ export { LivingWord } from "./LivingWord";
 export { SmileWave } from "./SmileWave";
 
 /** The only place where the parts of the hero are put together. */
-export const createHeroStage: CreateHeroStage = ({ canvas, track, frames, photos, spot, look }) => {
+export const createHeroStage: CreateHeroStage = ({ canvas, track, frames, photos, reel, spot, look }) => {
   const tall = canvas.clientWidth / canvas.clientHeight < 0.8;
   const redraw = () => stage.wake();
-  const loader = photos.length ? new PhotoLoader(photos) : new FrameLoader(redraw);
+  const loader = reel.length
+    ? new ReelLoader(reel, redraw)
+    : photos.length
+      ? new PhotoLoader(photos)
+      : new FrameLoader(redraw);
   const stage: HeroStage = new HeroStage(frames, {
     loader,
     timeline: new ScrollTimeline(track),

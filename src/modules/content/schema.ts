@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PICTURE_FOLDER, PICTURE_HOST } from "@/modules/storage/host";
+import { PICTURE_FOLDER, PICTURE_HOST, REEL_FOLDER } from "@/modules/storage/host";
 
 /**
  * The shape of src/content/site.json, the one file that holds everything Judith
@@ -36,6 +36,16 @@ const picture = z.object({
   alt: optionalLine,
   width: z.number().int().positive().max(10000),
   height: z.number().int().positive().max(10000),
+});
+
+const reelAddress = `https://${PICTURE_HOST}/${REEL_FOLDER}/`;
+const reel = z.object({
+  count: z.number().int().min(2).max(97),
+  /** The first part holds a few frames of the whole sequence. */
+  parts: z.array(z.string().refine(
+    (src) => src.startsWith(reelAddress) && /^[0-9a-f]{32}\.reel$/.test(src.slice(reelAddress.length)),
+    "The frames have not been uploaded yet",
+  )).min(1).max(8),
 });
 
 const project = z.object({
@@ -100,6 +110,8 @@ export const siteSchema = z.object({
   /** Pictures that take the place of the moving portrait. null keeps the original. */
   portraits: z.object({
     hero: picture.nullable(),
+    /** Frames uploaded as a zip. They win over the single picture. */
+    heroReel: z.object({ large: reel, small: reel, poster: picture }).nullable().default(null),
     /** Fades in over the first one as the page scrolls. */
     heroScroll: picture.nullable(),
     heroSize: percent(60, 130),

@@ -1,22 +1,23 @@
 import type { Picture } from "@/types";
+import { PictureOpener } from "./PictureOpener";
 
 const LONGEST = 1800;
 /** The shape of the hero's frames, at a size that stays sharp on large screens. */
-const PORTRAIT = { width: 1080, height: 1635, corner: 70 };
+const PORTRAIT = { width: 1080, height: 1635 };
+/** Roundness of a whole photo, as a share of its width. */
+const CORNER = 0.065;
 const QUALITIES = [0.84, 0.7, 0.55];
 const LARGEST_BYTES = 900_000;
 /** A pixel fainter than this counts as background. */
 const FAINT = 24;
 const SCAN = 240;
 
-interface Box { x: number; y: number; width: number; height: number }
+export interface Box { x: number; y: number; width: number; height: number }
 
 /** Turns any picture the browser can open into a small WebP. Also drops its location data. */
 export class PictureShrinker {
   async shrink(file: File, alt: string, portrait = false): Promise<Picture> {
-    const bitmap = await createImageBitmap(file).catch(() => {
-      throw new Error("This file could not be opened as a picture.");
-    });
+    const bitmap = await new PictureOpener().open(file);
     const canvas = portrait ? this.asPortrait(bitmap) : this.asIs(bitmap);
     bitmap.close();
 
@@ -39,11 +40,16 @@ export class PictureShrinker {
     return canvas;
   }
 
-  /** A cut-out stands on the lower edge; a whole photo fills the shape and gets round corners. */
   private asPortrait(bitmap: ImageBitmap): HTMLCanvasElement {
-    const { width, height, corner } = PORTRAIT;
+    return this.stand(bitmap, this.cutOut(bitmap), PORTRAIT);
+  }
+
+  /**
+   * A cut-out stands on the lower edge; a whole photo fills the shape and gets round corners.
+   * person is the part to show of a cut-out, or null for a whole photo.
+   */
+  stand(bitmap: ImageBitmap, person: Box | null, { width, height }: { width: number; height: number }): HTMLCanvasElement {
     const { canvas, context } = this.sheet(width, height);
-    const person = this.cutOut(bitmap);
     if (person) {
       const scale = Math.min(width / person.width, height / person.height);
       const wide = person.width * scale;
@@ -55,7 +61,7 @@ export class PictureShrinker {
     const wide = bitmap.width * scale;
     const tall = bitmap.height * scale;
     context.beginPath();
-    context.roundRect(0, 0, width, height, [corner, corner, 0, 0]);
+    context.roundRect(0, 0, width, height, [width * CORNER, width * CORNER, 0, 0]);
     context.clip();
     // Faces are mostly in the upper part, so less is cut off there.
     context.drawImage(bitmap, (width - wide) / 2, (height - tall) * 0.2, wide, tall);
@@ -63,7 +69,7 @@ export class PictureShrinker {
   }
 
   /** The part of a transparent picture that has something in it, or null for a whole photo. */
-  private cutOut(bitmap: ImageBitmap): Box | null {
+  cutOut(bitmap: ImageBitmap): Box | null {
     const scale = Math.min(1, SCAN / Math.max(bitmap.width, bitmap.height));
     const { canvas, context } = this.sheet(bitmap.width * scale, bitmap.height * scale);
     const { width, height } = canvas;

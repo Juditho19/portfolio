@@ -15,7 +15,8 @@ export function Hero() {
   const identity = content.identity();
   const copy = content.copy().hero;
   const lines = content.heroLines();
-  const { hero: photo, heroScroll, heroSize, heroShift } = content.portraits();
+  const { hero, heroReel, heroScroll, heroSize, heroShift } = content.portraits();
+  const photo = heroReel?.poster ?? hero;
   const look = useMemo<HeroLook>(
     () => ({ lines, size: heroSize / 100, shift: heroShift / 100, ...design.hero() }),
     [lines, design, heroSize, heroShift],
@@ -26,7 +27,7 @@ export function Hero() {
   const track = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const spot = useRef<HTMLDivElement>(null);
-  const { playing, panelGone } = useHeroStage(track, canvas, spot, photos, manifest, look);
+  const { playing, panelGone } = useHeroStage(track, canvas, spot, photos, heroReel, manifest, look);
   const { desktop, mobile } = manifest;
 
   return (
