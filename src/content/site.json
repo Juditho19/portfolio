@@ -85,7 +85,28 @@
   },
   "portraits": {
     "hero": null,
-    "heroReel": null,
+    "heroReel": {
+      "large": {
+        "count": 97,
+        "parts": [
+          "https://tsvzwswfiizykycw.public.blob.vercel-storage.com/reels/7af1301ca44ba4207b66141977281c32.reel",
+          "https://tsvzwswfiizykycw.public.blob.vercel-storage.com/reels/f8b178101319ee180ebee6daaad2a9e0.reel"
+        ]
+      },
+      "small": {
+        "count": 49,
+        "parts": [
+          "https://tsvzwswfiizykycw.public.blob.vercel-storage.com/reels/e6b9fa7fbd615f64a76cc470a27a4339.reel",
+          "https://tsvzwswfiizykycw.public.blob.vercel-storage.com/reels/535779ce11167e1f56895b84b265c3a9.reel"
+        ]
+      },
+      "poster": {
+        "src": "https://tsvzwswfiizykycw.public.blob.vercel-storage.com/pictures/9b0b1500fce77f5130c16550548a2458.webp",
+        "alt": "",
+        "width": 720,
+        "height": 1090
+      }
+    },
     "heroScroll": null,
     "heroSize": 100,
     "heroShift": 0,
