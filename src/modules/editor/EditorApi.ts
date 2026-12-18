@@ -29,22 +29,15 @@ export class EditorApi {
     await this.call("logout", {});
   }
 
-  /** Uploads new pictures, then saves everything as one commit. */
+  /** Puts new pictures in the store, then saves everything as one commit. */
   async publish(draft: SiteContent, base: string): Promise<{ commit: string; content: SiteContent }> {
-    const images = new Map<string, { name: string; blob: string }>();
+    const stored = new Map<string, string>();
     for (const data of this.newPictures(draft)) {
-      const { blob } = await this.call<{ blob: string }>("image", { data: data.slice(DATA.length) });
-      images.set(data, { name: `${blob.slice(0, 20)}.webp`, blob });
+      const { src } = await this.call<{ src: string }>("image", { data: data.slice(DATA.length) });
+      stored.set(data, src);
     }
-    const content = this.swap(draft, (src) => {
-      const image = images.get(src);
-      return image ? `/images/uploads/${image.name}` : src;
-    });
-    const { commit } = await this.call<{ commit: string }>("publish", {
-      content,
-      base,
-      images: [...new Map([...images.values()].map((image) => [image.name, image])).values()],
-    });
+    const content = this.swap(draft, (text) => stored.get(text) ?? text);
+    const { commit } = await this.call<{ commit: string }>("publish", { content, base });
     return { commit, content };
   }
 

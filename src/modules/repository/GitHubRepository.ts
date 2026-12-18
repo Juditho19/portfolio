@@ -7,8 +7,7 @@ export interface RepositoryPlace {
 
 export interface CommitFile {
   path: string;
-  /** Text of the file, or the sha of a blob that was uploaded before. */
-  content: string | { blob: string };
+  content: string;
 }
 
 /** Thrown when the live file is no longer the one the edit started from. */
@@ -33,14 +32,6 @@ export class GitHubRepository {
     return { text: Buffer.from(file.content, "base64").toString("utf8"), sha: file.sha };
   }
 
-  async upload(base64: string): Promise<string> {
-    const blob = await this.call<{ sha: string }>("git/blobs", {
-      content: base64,
-      encoding: "base64",
-    });
-    return blob.sha;
-  }
-
   /**
    * Saves several files in one commit. Refuses if guard has changed since
    * guard.sha was read. The branch is never forced, so nothing can be lost.
@@ -55,12 +46,7 @@ export class GitHubRepository {
     const base = await this.call<{ tree: { sha: string } }>(`git/commits/${parent}`);
     const tree = await this.call<{ sha: string }>("git/trees", {
       base_tree: base.tree.sha,
-      tree: files.map(({ path, content }) => ({
-        path,
-        mode: "100644",
-        type: "blob",
-        ...(typeof content === "string" ? { content } : { sha: content.blob }),
-      })),
+      tree: files.map((file) => ({ ...file, mode: "100644", type: "blob" })),
     });
     const commit = await this.call<{ sha: string }>("git/commits", {
       message,

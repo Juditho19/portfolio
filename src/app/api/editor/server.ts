@@ -2,9 +2,8 @@ import { cookies } from "next/headers";
 import { GitHubLogin, SessionSealer, type Session } from "@/modules/auth";
 import { GitHubRepository } from "@/modules/repository";
 
-/** The one file that holds everything editable, and the folder for uploads. */
+/** The one file that holds everything editable. */
 export const CONTENT_PATH = "src/content/site.json";
-export const UPLOADS = "public/images/uploads";
 
 export const SESSION_COOKIE = "judith_editor";
 /** Readable by the page. Only says that asking for the session is worthwhile. */

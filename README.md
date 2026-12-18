@@ -24,7 +24,7 @@ Project rules are in `CLAUDE.md`, the plan in `docs/PLAN.md` and reusable prompt
 
 Until you publish, changes are a draft in your own browser. Undo, Redo and Discard work on the draft. To go back to an older published version, revert its commit on GitHub.
 
-Everything the pencil changes is in `src/content/site.json`, checked by `src/modules/content/schema.ts`. You can edit that file by hand too. Uploaded pictures go to `public/images/uploads`. The moving portrait in the hero is not editable from the page.
+Everything the pencil changes is in `src/content/site.json`, checked by `src/modules/content/schema.ts`. You can edit that file by hand too. Uploaded pictures are kept in the Vercel Blob store `portfolio-pictures`, not in this repository. Publishing never deletes an old one, so earlier versions of the site keep their pictures; clear out unused ones in Vercel under Storage. The moving portrait in the hero is not editable from the page.
 
 ## Set up editing (once)
 
@@ -37,6 +37,8 @@ Everything the pencil changes is in `src/content/site.json`, checked by `src/mod
 |---|---|
 | `GITHUB_CLIENT_ID` | From the OAuth App |
 | `GITHUB_CLIENT_SECRET` | From the OAuth App. Never put it in a file here |
+
+Vercel added the key of the picture store (`BLOB_READ_WRITE_TOKEN`) itself when the store was connected. Its address is in `src/modules/storage/host.ts`.
 
 Optional: `SESSION_SECRET` (32 characters or more, to seal sessions with a key of their own), `EDITOR_GITHUB_LOGIN` (who may edit), `EDITOR_BRANCH` (default `main`), `NEXT_PUBLIC_SITE_URL` (only with your own domain).
 

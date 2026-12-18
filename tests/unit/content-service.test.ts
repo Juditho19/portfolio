@@ -3,6 +3,7 @@ import { ContentService } from "@/modules/content";
 import { siteContent } from "@/modules/content/published";
 import { siteSchema } from "@/modules/content/schema";
 import { write } from "@/modules/editor";
+import { PICTURE_HOST } from "@/modules/storage/host";
 
 describe("ContentService", () => {
   const hideFirst = write(siteContent, "projects.0.status", "draft");
@@ -44,6 +45,9 @@ describe("the rules for site.json", () => {
 
   it("refuses pictures from elsewhere, odd colors and letters without a drawing", () => {
     expect(accepts("dialScreens.0.src", "https://evil.example/a.webp")).toBe(false);
+    const stored = `pictures/${"a1".repeat(16)}.webp`;
+    expect(accepts("dialScreens.0.src", `https://${PICTURE_HOST}/${stored}`)).toBe(true);
+    expect(accepts("dialScreens.0.src", `https://other.public.blob.vercel-storage.com/${stored}`)).toBe(false);
     expect(accepts("design.colors.navy", "red;}body{display:none")).toBe(false);
     expect(accepts("heroLines.0", "JUDITH!")).toBe(false);
     expect(accepts("sections.0.id", "contact")).toBe(false);

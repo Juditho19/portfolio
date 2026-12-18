@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import siteContent from "../../src/content/site.json";
+import { PICTURE_HOST } from "../../src/modules/storage/host";
 
 const GITHUB = "http://localhost:3999/__test";
 const desktopOnly = (page: Page) =>
@@ -113,13 +114,13 @@ test("clicking a text opens its field, and Publish saves it as one commit", asyn
   await panel(page).getByRole("button", { name: "Publish" }).click();
   await expect(panel(page).getByText(/Your site is being updated/)).toBeVisible({ timeout: 15_000 });
 
-  const { commits, files } = await (await request.get(`${GITHUB}/commits`)).json();
+  const { commits, files, pictures } = await (await request.get(`${GITHUB}/commits`)).json();
   expect(commits).toHaveLength(2);
   const saved = JSON.parse(files["src/content/site.json"].text);
   expect(saved.identity.role).toBe("Front-end engineer");
   const { src } = saved.projects[3].screens[0];
-  expect(src).toMatch(/^\/images\/uploads\/[0-9a-f]{20}\.webp$/);
-  expect(files[`public${src}`]).toBeDefined();
+  expect(src).toBe(`https://${PICTURE_HOST}/${pictures[0].name}`);
+  expect(pictures).toEqual([{ name: expect.stringMatching(/^pictures\/[0-9a-f]{32}\.webp$/), type: "image/webp", isWebp: true }]);
 });
 
 test("an unsafe link is never published", async ({ page, request }) => {
@@ -135,7 +136,7 @@ test("an unsafe link is never published", async ({ page, request }) => {
   const { content, base } = await (await page.request.get("/api/editor/content")).json();
   content.projects[0].liveUrl = "javascript:alert(1)";
   const origin = new URL(page.url()).origin;
-  const answer = await page.request.post("/api/editor/publish", { data: { content, base, images: [] }, headers: { origin } });
+  const answer = await page.request.post("/api/editor/publish", { data: { content, base }, headers: { origin } });
   expect(answer.status()).toBe(400);
 });
 

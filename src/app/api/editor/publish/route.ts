@@ -1,14 +1,9 @@
 import { z } from "zod";
 import { siteSchema } from "@/modules/content/schema";
 import { StaleEditError } from "@/modules/repository";
-import { CONTENT_PATH, forJudith, refuse, repository, UPLOADS } from "../server";
+import { CONTENT_PATH, forJudith, refuse, repository } from "../server";
 
-const sha = z.string().regex(/^[0-9a-f]{40,64}$/);
-const body = z.object({
-  content: siteSchema,
-  base: sha,
-  images: z.array(z.object({ name: z.string().regex(/^[a-z0-9-]{1,80}\.webp$/), blob: sha })).max(40),
-});
+const body = z.object({ content: siteSchema, base: z.string().regex(/^[0-9a-f]{40,64}$/) });
 
 /** One commit on GitHub, which makes Vercel build and show the new version. */
 export async function POST(request: Request) {
@@ -21,13 +16,10 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
-    const { content, base, images } = input.data;
+    const { content, base } = input.data;
     try {
       const commit = await repository(session).commit(
-        [
-          { path: CONTENT_PATH, content: `${JSON.stringify(content, null, 2)}\n` },
-          ...images.map(({ name, blob }) => ({ path: `${UPLOADS}/${name}`, content: { blob } })),
-        ],
+        [{ path: CONTENT_PATH, content: `${JSON.stringify(content, null, 2)}\n` }],
         "Edit the site from the page",
         { path: CONTENT_PATH, sha: base },
       );

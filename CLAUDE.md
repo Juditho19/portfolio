@@ -63,7 +63,7 @@ Silence is not approval. An approval covers only the file and change it names, o
 | Sections and Content | `sections-lead` | `services-agent` | SC-4 | `src/components/sections/services/**` |
 | Sections and Content | `sections-lead` | `contact-agent` | SC-5 | `src/components/sections/contact/**`, `src/modules/contact/**` |
 | Editor | Supervisor | Supervisor | ED-1 | `src/modules/editor/**`, `src/modules/design/**`, `src/components/editor/**`, `src/components/site/**` |
-| Editor | Supervisor | Supervisor | ED-2 | `src/modules/auth/**`, `src/modules/repository/**`, `src/app/api/editor/**` |
+| Editor | Supervisor | Supervisor | ED-2 | `src/modules/auth/**`, `src/modules/repository/**`, `src/modules/storage/**`, `src/app/api/editor/**` |
 | Quality and Launch | `quality-lead` | `test-agent` | QL-1 | `tests/**` |
 | Quality and Launch | `quality-lead` | `seo-agent` | QL-2 | `src/modules/seo/**`, `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/opengraph-image.tsx` |
 | Quality and Launch | `quality-lead` | `audit-agent` | QL-3 | `docs/reports/audit/**` |

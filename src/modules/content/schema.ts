@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { PICTURE_FOLDER, PICTURE_HOST } from "@/modules/storage/host";
 
 /**
  * The shape of src/content/site.json, the one file that holds everything Judith
@@ -21,8 +22,17 @@ const status = z.enum(["approved", "draft", "placeholder"]);
 const hex = z.string().regex(/^#[0-9a-f]{6}$/i, "Use a color such as #a54424");
 const percent = (min: number, max: number) => z.number().int().min(min).max(max);
 
+const SITE_PICTURE = /^\/images\/[\w./-]+\.(webp|png|jpe?g)$/i;
+const STORED_PICTURE = /^[0-9a-f]{32}\.webp$/;
+const storeAddress = `https://${PICTURE_HOST}/${PICTURE_FOLDER}/`;
+
+/** Pictures come from public/images or from Judith's own picture store, nowhere else. */
+const isOwnPicture = (src: string) =>
+  SITE_PICTURE.test(src) ||
+  (src.startsWith(storeAddress) && STORED_PICTURE.test(src.slice(storeAddress.length)));
+
 const picture = z.object({
-  src: z.string().regex(/^\/images\/[\w./-]+\.(webp|png|jpe?g)$/i, "The picture has not been uploaded yet"),
+  src: z.string().refine(isOwnPicture, "The picture has not been uploaded yet"),
   alt: optionalLine,
   width: z.number().int().positive().max(10000),
   height: z.number().int().positive().max(10000),

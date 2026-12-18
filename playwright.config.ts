@@ -21,6 +21,8 @@ export default defineConfig({
         GITHUB_API_URL: GITHUB,
         GITHUB_CLIENT_ID: "test-client",
         GITHUB_CLIENT_SECRET: "test-secret",
+        VERCEL_BLOB_API_URL: `${GITHUB}/blob`,
+        BLOB_READ_WRITE_TOKEN: "vercel_blob_rw_test_secret",
       },
     },
   ],

@@ -1,5 +1,5 @@
 /**
- * A stand-in for GitHub: sign-in, one repository, and a way to say who signs in.
+ * A stand-in for GitHub and the picture store: sign-in, one repository, uploads, and a way to say who signs in.
  * Used by the browser tests only. GET /__test/commits shows what was saved.
  */
 import { createHash } from "node:crypto";
@@ -10,12 +10,12 @@ const PORT = Number(process.env.MOCK_PORT ?? 3999);
 const original = readFileSync(new URL("../../src/content/site.json", import.meta.url), "utf8");
 const sha = (text) => createHash("sha1").update(text).digest("hex");
 
-let person, files, commits, blobs, trees, codes;
+let person, files, commits, pictures, trees, codes;
 const reset = () => {
   person = "Juditho19";
   files = { "src/content/site.json": { text: original, sha: sha(original) } };
   commits = [{ sha: sha("first"), tree: sha("tree"), message: "first" }];
-  blobs = {};
+  pictures = [];
   trees = {};
   codes = {};
 };
@@ -23,9 +23,12 @@ reset();
 
 createServer(async (request, response) => {
   const url = new URL(request.url, `http://localhost:${PORT}`);
-  let raw = "";
-  for await (const part of request) raw += part;
-  const body = raw ? JSON.parse(raw) : {};
+  const parts = [];
+  for await (const part of request) parts.push(part);
+  const bytes = Buffer.concat(parts);
+  const raw = bytes.toString();
+  const isJson = request.headers["content-type"]?.includes("json");
+  const body = isJson && raw ? JSON.parse(raw) : {};
   const json = (data, status = 200) => {
     response.writeHead(status, { "Content-Type": "application/json" });
     response.end(JSON.stringify(data));
@@ -34,11 +37,18 @@ createServer(async (request, response) => {
 
   if (path === "/__test/reset") return reset(), json({});
   if (path === "/__test/person") return (person = query.get("login")), json({});
-  if (path === "/__test/commits") return json({ commits, files });
+  if (path === "/__test/commits") return json({ commits, files, pictures });
   if (path === "/__test/elsewhere") {
     const text = original.replace("Front-end developer", "Changed elsewhere");
     files["src/content/site.json"] = { text, sha: sha(text) };
     return json({});
+  }
+
+  if (path.startsWith("/blob")) {
+    const name = query.get("pathname");
+    pictures.push({ name, type: request.headers["x-content-type"], isWebp: bytes.subarray(8, 12).toString() === "WEBP" });
+    const address = `https://tsvzwswfiizykycw.public.blob.vercel-storage.com/${name}`;
+    return json({ url: address, downloadUrl: address, pathname: name, contentType: "image/webp", contentDisposition: "", etag: "x" });
   }
 
   if (path === "/login/oauth/authorize") {
@@ -67,11 +77,6 @@ createServer(async (request, response) => {
     const file = files[decodeURIComponent(route.slice(9))];
     return file ? json({ content: Buffer.from(file.text).toString("base64"), sha: file.sha }) : json({}, 404);
   }
-  if (route === "git/blobs") {
-    const id = sha(body.content);
-    blobs[id] = body.content;
-    return json({ sha: id }, 201);
-  }
   if (route === "git/ref/heads/main") return json({ object: { sha: commits.at(-1).sha } });
   if (route === "git/trees") {
     const id = sha(raw);
@@ -89,9 +94,8 @@ createServer(async (request, response) => {
     const commit = trees[body.sha];
     if (commit.parents[0] !== commits.at(-1).sha) return json({}, 422);
     commits.push(commit);
-    for (const { path: name, content, sha: blob } of trees[commit.tree]) {
-      const text = content ?? blobs[blob];
-      files[name] = { text, sha: sha(text) };
+    for (const { path: name, content } of trees[commit.tree]) {
+      files[name] = { text: content, sha: sha(content) };
     }
     return json({});
   }
