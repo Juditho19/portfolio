@@ -1,0 +1,209 @@
+.track {
+  height: calc((var(--count) * 90vh + 60vh) * var(--space-scale, 1));
+  background: var(--ground);
+  color: var(--text);
+}
+.stage {
+  --radius: max(54vw, 34rem);
+  --card: clamp(8rem, min(14vw, 25svh), 16rem);
+  --step: 16deg;
+  --arc-top: calc(var(--card) * 1.25 + 8rem);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 38rem;
+  overflow: hidden;
+}
+
+/* The dial is a point at the middle of the circle; everything turns around it. */
+.dial {
+  position: absolute;
+  top: calc(var(--arc-top) + var(--radius));
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+.ticks {
+  position: absolute;
+  inset: calc(var(--radius) * -1);
+  border-radius: 50%;
+  /* Ticks behind the pointer are inked; the rest wait in a quiet tone. */
+  background: conic-gradient(
+    from -62deg,
+    var(--pop) calc(var(--p, 0) * 124deg),
+    color-mix(in srgb, var(--text) 28%, transparent) 0
+  );
+  mask:
+    repeating-conic-gradient(#000 0 0.22deg, transparent 0.22deg 1.15deg),
+    radial-gradient(closest-side, transparent calc(100% - 1.5rem), #000 0);
+  mask-composite: intersect;
+}
+/* Progress 0 brings card 1 to the top, progress 1 the middle card of the last service. */
+.arm {
+  --at: calc(var(--i) - 1 - var(--p, 0) * (var(--count) - 1) * 3);
+  position: absolute;
+  transform: rotate(calc(var(--at) * var(--step)))
+    translateY(calc((var(--radius) + 1.75rem) * -1));
+}
+.card {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--card) / -2);
+  width: var(--card);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: calc(1.4rem * var(--round, 1));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--text) 14%, transparent);
+  cursor: pointer;
+  transition: translate 520ms var(--ease), scale 520ms var(--ease);
+}
+.card img {
+  position: absolute;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.portrait {
+  bottom: 0;
+  left: 50%;
+  height: 116%;
+  translate: -53% 14%;
+}
+.smile {
+  opacity: 0;
+  transition: opacity 180ms;
+}
+.screen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (hover: hover) {
+  .card:hover {
+    translate: 0 -1rem;
+    scale: 1.06;
+  }
+  .card:hover .smile {
+    opacity: 1;
+  }
+}
+
+.words {
+  position: absolute;
+  top: calc(var(--arc-top) + 3.5rem);
+  right: var(--spacing-gutter);
+  left: var(--spacing-gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+}
+.title {
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: -0.015em;
+}
+.list {
+  display: grid;
+  margin: 0.75rem 0 1.5rem;
+}
+.service {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 160ms;
+}
+.service h3 {
+  font-size: calc(clamp(2.25rem, min(5vw, 9svh), 6rem) * var(--heading-scale, 1));
+  font-weight: 850;
+  font-stretch: 62%;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--pop);
+  transition: font-stretch 700ms var(--ease);
+}
+.service p {
+  margin-top: 0.5rem;
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+}
+.service[data-active="true"] {
+  opacity: 1;
+  transition-delay: 100ms;
+}
+.service[data-active="true"] h3 {
+  font-stretch: 104%;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.tabs button {
+  min-height: 2.75rem;
+  padding: 0 1.15rem;
+  border: 2px solid var(--text);
+  border-radius: 99px;
+  font-size: 1rem;
+  font-weight: 650;
+  transition: background 200ms, color 200ms;
+}
+.tabs button[aria-pressed="true"],
+.tabs button:hover {
+  background: var(--text);
+  color: var(--ground);
+}
+
+@media (max-width: 48rem) {
+  .stage {
+    --radius: 24rem;
+    --card: 7.5rem;
+    --step: 20deg;
+    --arc-top: calc(var(--card) * 1.25 + 7.5rem);
+  }
+  .service h3 {
+    font-size: calc(10.4vw * var(--heading-scale, 1));
+  }
+  .service[data-active="true"] h3 {
+    font-stretch: 78%;
+  }
+  .service p {
+    margin-inline: auto;
+    max-width: 22rem;
+  }
+}
+/* Short screens keep the words and let the cards leave at the top. */
+@media (max-height: 46rem) and (min-width: 48.01rem) {
+  .stage {
+    --card: 7.5rem;
+    --arc-top: calc(var(--card) * 1.25 + 5.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .stage {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+    padding-bottom: 4rem;
+  }
+  .words {
+    position: relative;
+    inset: auto;
+    padding: calc(var(--arc-top) + 3.25rem) var(--spacing-gutter) 0;
+  }
+  .list {
+    gap: 2rem;
+  }
+  .service {
+    grid-area: auto;
+    opacity: 1;
+  }
+  .tabs {
+    display: none;
+  }
+}

@@ -1,0 +1,70 @@
+/* The label stretches inside a button of fixed width: the page's one hover idea. */
+.button {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.6rem;
+  border-radius: 99px;
+  border: 2px solid var(--button, var(--pop));
+  font-size: 1.0625rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 220ms, color 220ms;
+}
+.solid {
+  background: var(--button, var(--pop));
+  color: var(--on-button, var(--on-pop));
+}
+.outline {
+  color: var(--button, var(--pop));
+}
+.label {
+  font-stretch: 94%;
+  transition: font-stretch 420ms var(--ease);
+}
+.button:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .button:hover .label {
+    font-stretch: 112%;
+  }
+  .solid:hover {
+    background: transparent;
+    color: var(--button, var(--pop));
+  }
+  .outline:hover {
+    background: var(--button, var(--pop));
+    color: var(--on-button, var(--on-pop));
+  }
+}
+
+.withArrow {
+  gap: 1rem;
+  padding-right: 0.35rem;
+}
+.arrow {
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  place-items: center;
+  border-radius: 99px;
+  background: var(--on-button, var(--on-pop));
+  color: var(--button, var(--pop));
+  transition: translate 420ms var(--ease), background 220ms, color 220ms;
+}
+.outline .arrow {
+  background: var(--button, var(--pop));
+  color: var(--on-button, var(--on-pop));
+}
+@media (hover: hover) {
+  .solid:hover .arrow {
+    background: var(--button, var(--pop));
+    color: var(--on-button, var(--on-pop));
+  }
+  .outline:hover .arrow {
+    background: var(--on-button, var(--on-pop));
+    color: var(--button, var(--pop));
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "identity": {
+    "name": "Judith Onyejekwe Ifeoma",
+    "role": "Front-end developer",
+    "tagline": "Interfaces with intention behind every detail."
+  },
+  "heroLines": [
+    "JUDITH",
+    "ONYEJEKWE IFEOMA"
+  ],
+  "copy": {
+    "hero": {
+      "viewWork": "View work",
+      "hireMe": "Hire me",
+      "availableLabel": "Available for",
+      "availableFor": "Freelance projects and full-time roles",
+      "bookCall": "Book a call",
+      "portraitAlt": "Judith in a wide woven straw hat and a dark teal top, her hand at her chin"
+    },
+    "statement": {
+      "lines": [
+        "A colour isn't there",
+        "because it's pretty.",
+        "There's intention",
+        "behind it."
+      ],
+      "repaint": "So pick one. The whole page follows."
+    },
+    "work": {
+      "title": "Work",
+      "visit": "Visit the site",
+      "code": "See the code",
+      "post": "Read the post",
+      "nextTitle": "Yours could be next",
+      "nextText": "I'm ready for new projects. Tell me about the one you have in mind.",
+      "nextAction": "Start a project"
+    },
+    "about": {
+      "title": "About me",
+      "play": "Move across the picture to make me smile",
+      "skillsLabel": "Skills"
+    },
+    "services": {
+      "title": "What I can build for you",
+      "action": "Tell me what you need"
+    },
+    "contact": {
+      "title": "Say hello",
+      "intro": "Freelance work, a full-time role or a quick question. I read every message.",
+      "topicsTitle": "What's on your mind?",
+      "topics": [
+        {
+          "label": "A freelance project",
+          "about": "a freelance project"
+        },
+        {
+          "label": "A full-time role",
+          "about": "a full-time role"
+        },
+        {
+          "label": "A quick call",
+          "about": "booking a quick call"
+        },
+        {
+          "label": "Something else",
+          "about": "something else"
+        }
+      ],
+      "message": "Hi Judith, I'd like to talk about {about}.",
+      "sendWhatsApp": "Send on WhatsApp",
+      "sendEmail": "Send by email",
+      "copyEmail": "Copy email",
+      "copied": "Copied",
+      "copyFailed": "Select it to copy"
+    },
+    "nav": {
+      "work": "Work",
+      "about": "About",
+      "services": "Services",
+      "contact": "Contact"
+    },
+    "footer": {
+      "top": "Back to top"
+    }
+  },
+  "projects": [
+    {
+      "slug": "optimal-healthcare",
+      "kind": "build",
+      "title": "Optimal Healthcare Wellness Diagnostics",
+      "summary": "Website for a mobile lab testing and diagnostics service, covering its services, sample types and how a home visit works.",
+      "role": "",
+      "stack": [],
+      "screens": [
+        {
+          "src": "/images/healthcare-home.webp",
+          "alt": "Home page: the headline Professional Healthcare, Delivered to You beside a photo of a health worker taking a patient's blood pressure.",
+          "width": 1192,
+          "height": 745
+        },
+        {
+          "src": "/images/healthcare-services.webp",
+          "alt": "Testing services page: three cards listing basic, infectious disease and advanced tests.",
+          "width": 1192,
+          "height": 745
+        },
+        {
+          "src": "/images/healthcare-samples.webp",
+          "alt": "Sample types page: a list of samples with what each one is used for.",
+          "width": 1192,
+          "height": 745
+        }
+      ],
+      "liveUrl": "https://optimal-healthcare-v1.netlify.app/",
+      "codeUrl": "",
+      "postUrl": "",
+      "status": "approved"
+    },
+    {
+      "slug": "digital-literacy-kumasi",
+      "kind": "community",
+      "title": "Digital literacy at Kumasi Girls Senior High School",
+      "summary": "Organised a Mastercard Foundation ILF team that taught students to write professional emails, find scholarships and use AI responsibly. I led the scholarship session.",
+      "role": "Team organiser and speaker",
+      "stack": [],
+      "screens": [],
+      "liveUrl": "",
+      "codeUrl": "",
+      "postUrl": "https://lnkd.in/p/d25Rqwux",
+      "status": "approved"
+    },
+    {
+      "slug": "hepatitis-b-outreach",
+      "kind": "community",
+      "title": "Hepatitis B awareness with Matela Foundation",
+      "summary": "Worked behind the scenes to keep a community outreach running smoothly while the medical team offered free testing and advice.",
+      "role": "Volunteer, event operations",
+      "stack": [],
+      "screens": [],
+      "liveUrl": "",
+      "codeUrl": "",
+      "postUrl": "https://lnkd.in/p/dwNMFHUD",
+      "status": "approved"
+    }
+  ],
+  "about": {
+    "bio": [
+      "I'm a front-end developer studying Computer Science at KNUST in Kumasi, Ghana, as a Mastercard Foundation Scholar.",
+      "Learning front-end development changed how I see things: a colour isn't there because it's pretty, there's intention behind it. Photography is teaching me the same lesson again, and I bring both to the interfaces I build."
+    ],
+    "facts": [
+      {
+        "label": "Studying",
+        "value": "Computer Science, KNUST"
+      },
+      {
+        "label": "Scholarship",
+        "value": "Mastercard Foundation Scholar"
+      },
+      {
+        "label": "Also learning",
+        "value": "Photography"
+      }
+    ],
+    "skills": [],
+    "photo": null
+  },
+  "services": [
+    {
+      "title": "Responsive websites",
+      "outcome": "Pages that read well and work properly on every screen size.",
+      "status": "approved"
+    },
+    {
+      "title": "Landing pages",
+      "outcome": "One clear message, one clear next step.",
+      "status": "approved"
+    },
+    {
+      "title": "Design to code",
+      "outcome": "Your design built faithfully, down to the details.",
+      "status": "approved"
+    }
+  ],
+  "dialScreens": [
+    {
+      "src": "/images/healthcare-services.webp",
+      "alt": "",
+      "width": 1192,
+      "height": 745
+    },
+    {
+      "src": "/images/healthcare-home.webp",
+      "alt": "",
+      "width": 1192,
+      "height": 745
+    },
+    {
+      "src": "/images/healthcare-samples.webp",
+      "alt": "",
+      "width": 1192,
+      "height": 745
+    }
+  ],
+  "testimonials": [],
+  "contactLinks": [
+    {
+      "kind": "email",
+      "label": "Email",
+      "href": "mailto:onyejekwejudith@gmail.com"
+    },
+    {
+      "kind": "whatsapp",
+      "label": "WhatsApp",
+      "href": "https://wa.me/2347040407760"
+    },
+    {
+      "kind": "github",
+      "label": "GitHub",
+      "href": "https://github.com/Juditho19"
+    },
+    {
+      "kind": "linkedin",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/judith-onyejekwe/"
+    }
+  ],
+  "bookingUrl": "https://wa.me/2347040407760",
+  "sections": [
+    {
+      "id": "statement",
+      "hidden": false
+    },
+    {
+      "id": "work",
+      "hidden": false
+    },
+    {
+      "id": "about",
+      "hidden": false
+    },
+    {
+      "id": "services",
+      "hidden": false
+    },
+    {
+      "id": "contact",
+      "hidden": false
+    }
+  ],
+  "design": {
+    "colors": {
+      "night": "#0d1425",
+      "navy": "#203050",
+      "oliveDeep": "#3c381b",
+      "olive": "#69613c",
+      "sand": "#b48a62",
+      "beige": "#ccac8a",
+      "terracottaDeep": "#813419",
+      "terracotta": "#a54424",
+      "charcoal": "#363536",
+      "linen": "#fbe6cf",
+      "cloth": "#efe1cd"
+    },
+    "headingFont": "archivo",
+    "bodyFont": "archivo",
+    "textScale": 100,
+    "roundness": 100,
+    "hero": {
+      "field": "navy",
+      "panel": "terracotta",
+      "letters": "beige"
+    },
+    "sections": {
+      "statement": {
+        "ground": "auto",
+        "headingSize": 100,
+        "spacing": 100
+      },
+      "work": {
+        "ground": "auto",
+        "headingSize": 100,
+        "spacing": 100
+      },
+      "about": {
+        "ground": "auto",
+        "headingSize": 100,
+        "spacing": 100
+      },
+      "services": {
+        "ground": "auto",
+        "headingSize": 100,
+        "spacing": 100
+      },
+      "contact": {
+        "ground": "auto",
+        "headingSize": 100,
+        "spacing": 100
+      }
+    }
+  }
+}

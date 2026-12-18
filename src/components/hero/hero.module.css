@@ -1,0 +1,206 @@
+.track {
+  height: 420vh;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding: 1rem;
+  background: var(--color-night);
+  /* Folds into a card at the end, and the page's own ground appears around it. */
+  border-radius: calc(var(--fold, 0) * 2.75rem);
+  transform: scale(calc(1 - var(--fold, 0) * 0.1));
+}
+.field {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(1.75rem * var(--round, 1));
+  background: var(--hero-field);
+  color: var(--on-hero-field);
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+.field[data-playing="true"] .canvas {
+  visibility: visible;
+}
+
+/* Close to the first drawn frame, so the swap to the canvas is calm. */
+.still {
+  position: absolute;
+  inset: 0;
+}
+.panel {
+  position: absolute;
+  inset: 0 0 0 55%;
+  border-radius: calc(1.75rem * var(--round, 1));
+  background: var(--hero-panel);
+}
+.name,
+.surname {
+  position: absolute;
+  left: max(1.5rem, 2.6%);
+  font: 400 min(22vw, 59vh, 110vh - 33rem) / 0.74 var(--font-poster);
+  white-space: nowrap;
+  color: var(--hero-letters);
+}
+.name {
+  top: max(5.5rem, 12.5%);
+}
+.surname {
+  top: calc(max(5.5rem, 12.5%) + min(22vw, 59vh, 110vh - 33rem) * 0.8);
+  font-size: min(6.4vw, 16vh, 34vh - 10rem);
+}
+.still img {
+  position: absolute;
+  top: 14%;
+  left: 55.5%;
+  width: auto;
+  max-width: none;
+  height: 86%;
+  translate: -50% 0;
+}
+
+.words {
+  position: absolute;
+  bottom: clamp(1.5rem, 4.5vh, 3rem);
+  left: max(1.5rem, 2.6%);
+  --button: var(--on-hero-field);
+  --on-button: var(--button-on-field);
+}
+.role {
+  font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+  font-weight: 800;
+  font-stretch: 108%;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.tagline {
+  max-width: 24ch;
+  margin-top: 0.4rem;
+  font-size: clamp(1.0625rem, 1.4vw, 1.375rem);
+  line-height: 1.35;
+}
+.actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.available {
+  position: absolute;
+  top: 50%;
+  right: 2.6%;
+  display: grid;
+  width: 20.5%;
+  gap: 1.5rem;
+  color: var(--on-hero-panel);
+  --button: var(--on-hero-panel);
+  --on-button: var(--button-on-panel);
+  translate: 0 -50%;
+  transition: opacity 320ms, translate 620ms var(--ease);
+}
+.offer {
+  margin-top: 0.25rem;
+  font-size: clamp(1.375rem, 2.1vw, 2.125rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.available[data-gone="true"] {
+  opacity: 0;
+  translate: 0 calc(-50% - 5rem);
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .track {
+    height: 340vh;
+  }
+  .stage {
+    padding: 0.5rem;
+  }
+  .field {
+    background: var(--hero-panel);
+    color: var(--on-hero-panel);
+  }
+  .panel {
+    display: none;
+  }
+  .name,
+  .surname {
+    color: var(--on-hero-panel);
+  }
+  .name {
+    top: 5.25rem;
+    left: 5%;
+    font-size: min(47vw, 21vh);
+  }
+  .surname {
+    top: calc(5.25rem + min(47vw, 21vh) * 0.8);
+    left: 5%;
+    font-size: 14vw;
+  }
+  .still img {
+    top: 47.5%;
+    left: 64%;
+    height: 43%;
+  }
+  .words {
+    --button: var(--on-hero-panel);
+    --on-button: var(--button-on-panel);
+    top: calc(5.25rem + 15.5vh + 5.4rem);
+    bottom: auto;
+    left: 5%;
+  }
+  .role {
+    font-size: 1.375rem;
+  }
+  .tagline {
+    display: none;
+  }
+  .actions {
+    margin-top: 0.75rem;
+  }
+  .available {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    width: auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: 1.5rem 1.5rem 0 0;
+    background: var(--hero-field);
+    color: var(--on-hero-field);
+    --button: var(--on-hero-field);
+    --on-button: var(--button-on-field);
+    font-size: 0.9375rem;
+    translate: none;
+  }
+  .offer {
+    margin: 0;
+    font-size: 1.0625rem;
+  }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 26rem) {
+  .track {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+    min-height: 34rem;
+  }
+  .canvas {
+    display: none;
+  }
+}

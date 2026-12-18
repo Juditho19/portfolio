@@ -1,0 +1,341 @@
+/* The editor keeps its own fixed colors and pixel sizes, so no choice made in it can hide it. */
+.panel {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 80;
+  display: flex;
+  width: 380px;
+  flex-direction: column;
+  border-radius: 22px;
+  background: #fffaf4;
+  color: #141a2a;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 0.45);
+  font: 400 16px/1.45 "Archivo Variable", system-ui, sans-serif;
+}
+.panel[data-left="true"] {
+  right: auto;
+  left: 12px;
+}
+.panel small {
+  color: #565b69;
+  font-size: 14px;
+}
+.panel :focus-visible {
+  outline: 3px solid #2f5fc4;
+  outline-offset: 2px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 0 20px;
+}
+.heading {
+  font-size: 20px;
+  font-weight: 800;
+}
+.hint {
+  padding: 0 20px 12px;
+  color: #565b69;
+  font-size: 15px;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin: 0 14px;
+  padding: 4px;
+  border-radius: 14px;
+  background: #efe5d8;
+}
+.tabs button {
+  min-height: 44px;
+  flex: 1;
+  border-radius: 11px;
+  font-weight: 650;
+}
+.tabs button[aria-selected="true"] {
+  background: #141a2a;
+  color: #fff;
+}
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 14px 20px;
+}
+.bottom {
+  padding: 12px 14px 14px;
+  border-top: 1px solid #e0d4c4;
+}
+.message:empty {
+  display: none;
+}
+.message {
+  padding: 0 6px 10px;
+  font-size: 15px;
+}
+.panel > .message {
+  padding: 20px;
+}
+
+.fold {
+  border-bottom: 1px solid #e0d4c4;
+}
+.foldHead {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 6px;
+  font-weight: 650;
+  text-align: left;
+}
+.foldHead::after {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  content: "";
+  rotate: 45deg;
+  transition: rotate 200ms;
+}
+.foldHead[aria-expanded="true"]::after {
+  rotate: 225deg;
+}
+.foldHead span {
+  flex: 1;
+  min-width: 0;
+}
+.sections .row {
+  padding: 0 6px 12px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: 6px 6px 22px;
+}
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.field label,
+.label {
+  font-weight: 600;
+}
+.field output {
+  float: right;
+  font-weight: 400;
+}
+.panel input[type="text"],
+.panel input[type="url"],
+.panel textarea,
+.panel select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1.5px solid #a39a8c;
+  border-radius: 12px;
+  background: #fff;
+  color: #141a2a;
+  font-size: 16px;
+  font-weight: 400;
+}
+.panel textarea {
+  resize: vertical;
+}
+.panel input[type="range"] {
+  width: 100%;
+  height: 32px;
+  accent-color: #141a2a;
+}
+.check {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  font-weight: 650;
+}
+.check input {
+  width: 24px;
+  height: 24px;
+  accent-color: #141a2a;
+}
+
+.row,
+.adders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.adders {
+  padding-top: 18px;
+}
+.plain,
+.remove,
+.upload {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #efe5d8;
+  color: #141a2a;
+  font-size: 15px;
+  font-weight: 650;
+}
+.remove {
+  background: #fbe3dc;
+  color: #8a2211;
+}
+.plain:hover:not(:disabled),
+.upload:hover {
+  background: #e2d4c1;
+}
+.panel button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.upload {
+  cursor: pointer;
+}
+.upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.upload:focus-within {
+  outline: 3px solid #2f5fc4;
+}
+.publish {
+  min-height: 44px;
+  flex: 1;
+  border-radius: 12px;
+  background: #a54424;
+  color: #fff;
+  font-weight: 750;
+}
+.signOut {
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 6px;
+  font-size: 15px;
+  text-decoration: underline;
+}
+
+.picture,
+.card {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #f5ecdf;
+}
+.picture img {
+  width: 100%;
+  max-height: 190px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #fff;
+}
+.picture label:not(.upload),
+.card label {
+  display: grid;
+  gap: 5px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.problem {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fbe3dc;
+  color: #8a2211;
+  font-size: 15px;
+}
+
+.group {
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.swatch {
+  width: 44px;
+  height: 44px;
+  border: 2px solid #a39a8c;
+  border-radius: 99px;
+}
+.auto {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid #a39a8c;
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.swatch[aria-pressed="true"],
+.auto[aria-pressed="true"] {
+  border-color: #141a2a;
+  box-shadow: 0 0 0 3px #fffaf4, 0 0 0 6px #141a2a;
+}
+.palette {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.palette label {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.palette input {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .panel {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    height: 56dvh;
+    border-radius: 22px 22px 0 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .side {
+    display: none;
+  }
+}
+
+/* What can be clicked while editing. */
+:global([data-editing] [data-edit]) {
+  cursor: pointer;
+}
+:global([data-editing] [data-edit]:hover) {
+  outline: 3px dashed #7fa8ff;
+  outline-offset: 4px;
+}

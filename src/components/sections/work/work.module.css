@@ -1,0 +1,196 @@
+.section {
+  position: relative;
+  background: var(--dusk);
+  color: var(--on-dusk);
+  --button: var(--color-beige);
+  --on-button: var(--color-night);
+}
+/* The word stays put while the cards slide over it, which is what the glass blurs. */
+.backdrop {
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100vh;
+  height: 100svh;
+  place-items: center;
+  overflow: hidden;
+}
+.title {
+  font: 400 calc(min(52vw, 118svh) * var(--heading-scale, 1)) / 0.8 var(--font-poster);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--glow);
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin-top: -22vh;
+  padding: 0 var(--spacing-gutter) calc(clamp(6rem, 20vh, 12rem) * var(--space-scale, 1));
+}
+.slot {
+  perspective: 1300px;
+}
+.card {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(1rem, 1.6vw, 1.5rem);
+  border-radius: calc(2rem * var(--round, 1));
+  /* Dark enough for paper-colored text over any letter behind it. */
+  background: color-mix(in srgb, var(--dusk) 48%, rgb(0 0 0 / 0.22));
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(251 230 207 / 0.3),
+    inset 0 1.5px 0 rgb(251 230 207 / 0.5),
+    0 2rem 4rem -1.5rem rgb(0 0 0 / 0.5);
+  transform: rotateX(calc(var(--my, 0) * -9deg)) rotateY(calc(var(--mx, 0) * 10deg))
+    translateZ(calc(var(--on, 0) * 26px));
+  transform-style: preserve-3d;
+  transition: transform 380ms ease-out;
+}
+/* A light that follows the pointer across the glass. */
+.card::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    24rem circle at calc((var(--mx, 0) + 0.5) * 100%) calc((var(--my, 0) + 0.5) * 100%),
+    color-mix(in srgb, var(--glow) 55%, transparent),
+    transparent 70%
+  );
+  content: "";
+  opacity: var(--on, 0);
+  transition: opacity 320ms;
+}
+.card > * {
+  position: relative;
+}
+
+.screens {
+  /* Follows the pointer from left to right; on touch screens, the scroll. */
+  --page: calc((var(--mx, -0.5) + 0.5) * var(--on, 0));
+  overflow: hidden;
+  border-radius: calc(1.2rem * var(--round, 1));
+  aspect-ratio: 1192 / 745;
+}
+.screens img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  translate: 0 calc(clamp(0, var(--i) * 3 - 1 - var(--page) * (var(--last) * 3 + 0.4), 1) * 101%);
+  transition: translate 560ms var(--ease);
+}
+.screens img:first-child {
+  translate: none;
+}
+
+.words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: clamp(0.75rem, 1.4vw, 1.5rem) clamp(0.25rem, 0.9vw, 1rem);
+}
+.card h3 {
+  font-size: calc(clamp(1.75rem, 2.5vw, 2.5rem) * var(--heading-scale, 1));
+  font-weight: 800;
+  font-stretch: 86%;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.role {
+  font-weight: 750;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.plus {
+  width: clamp(3.5rem, 7vw, 6.5rem);
+  margin: 0.75rem clamp(0.25rem, 0.9vw, 1rem) auto;
+  color: var(--color-beige);
+  transition: rotate 700ms var(--ease);
+}
+.next {
+  border-radius: calc(2rem * var(--round, 1));
+}
+.next .words {
+  flex: none;
+}
+.slot:hover .plus,
+.slot:focus-within .plus {
+  rotate: 180deg;
+}
+
+@media (hover: none) {
+  .screens {
+    --page: clamp(0, (var(--p, 0) - 0.32) * 2.6, 1);
+  }
+}
+
+@media (min-width: 60rem) {
+  .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .slot {
+    grid-column: span 2;
+  }
+  .slot[data-kind="build"] {
+    grid-column: span 3;
+  }
+  /* A single build takes the whole row, with its words beside the screen. */
+  .grid[data-single="true"] .slot[data-kind="build"] {
+    grid-column: 1 / -1;
+  }
+  .grid[data-single="true"] .slot[data-kind="build"] .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 1rem;
+  }
+  .grid[data-single="true"] .slot[data-kind="build"] h3 {
+    font-size: calc(clamp(2.25rem, 3.5vw, 3.75rem) * var(--heading-scale, 1));
+  }
+  .grid[data-single="true"] .slot[data-kind="build"] .links {
+    margin-top: auto;
+  }
+}
+
+/* Cards tip up into place as they come onto the screen. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .slot {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .slot:nth-child(3n) {
+      animation-range: entry 8% entry 85%;
+    }
+    .slot:nth-child(3n + 1) {
+      animation-range: entry 16% entry 100%;
+    }
+  }
+}
+@keyframes arrive {
+  from {
+    transform: translateY(9rem) rotate(4deg) scale(0.92);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transform: none;
+  }
+}

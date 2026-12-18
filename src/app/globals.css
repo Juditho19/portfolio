@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "@fontsource-variable/league-gothic/standard.css";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
+@import "@fontsource-variable/sora/wght.css";
+@import "@fontsource-variable/playfair-display/wght.css";
+@import "../styles/tokens.css";
+
+@layer base {
+  html {
+    background: var(--ground);
+    font-size: calc(100% * var(--text-scale, 1));
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  html:has(dialog[data-menu][open]) {
+    overflow: hidden;
+  }
+
+  body {
+    overflow-x: clip;
+    background: var(--ground);
+    color: var(--text);
+    font: 400 1.125rem/1.55 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading, var(--font-sans));
+  }
+
+  h2 {
+    font-size: calc(clamp(2.5rem, 6.4vw, 6rem) * var(--heading-scale, 1));
+    font-weight: 800;
+    font-stretch: 112%;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--pop);
+    color: var(--on-pop);
+  }
+}
+
+/* The new color opens as a circle from the swatch that was pressed. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: repaint 900ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+@keyframes repaint {
+  from {
+    clip-path: circle(0 at var(--from-x, 50%) var(--from-y, 50%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--from-x, 50%) var(--from-y, 50%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-new(root) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

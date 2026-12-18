@@ -1,0 +1,72 @@
+.section {
+  overflow: clip;
+  padding: calc(clamp(7rem, 18vh, 12rem) * var(--space-scale, 1)) var(--spacing-gutter)
+    calc(clamp(5rem, 14vh, 9rem) * var(--space-scale, 1));
+  background: var(--ground);
+  color: var(--text);
+}
+/* Lines start narrow and shifted, and stretch into place as they are scrolled to. */
+.title {
+  font-size: calc(clamp(1.5rem, 8.2vw, 9.25rem) * var(--heading-scale, 1));
+  font-weight: 850;
+  line-height: 0.95;
+  text-wrap: nowrap;
+}
+.line {
+  --in: clamp(0, (var(--p, 1) * 4.6 - var(--delay)), 1);
+  display: block;
+  font-stretch: calc(62% + 50% * var(--in));
+  translate: calc((1 - var(--in)) * var(--from)) 0;
+}
+.line:nth-child(1) { --delay: 0.35; --from: -12vw; }
+.line:nth-child(2) { --delay: 0.55; --from: 14vw; }
+.line:nth-child(3) { --delay: 0.75; --from: -12vw; color: var(--pop); }
+.line:nth-child(n + 4) { --delay: 0.95; --from: 14vw; color: var(--pop); }
+
+.repaint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  margin-top: clamp(2.5rem, 7vh, 5rem);
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  font-weight: 600;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.swatch {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 1.4rem 0 0.6rem;
+  border: 2px solid var(--text);
+  border-radius: 99px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  transition: background 200ms, color 200ms;
+}
+.dot {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--text);
+  border-radius: 99px;
+  background: var(--swatch);
+  transition: scale 420ms var(--ease);
+}
+.swatch[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--ground);
+}
+.swatch[aria-pressed="true"] .dot {
+  border-color: var(--ground);
+}
+@media (hover: hover) {
+  .swatch:hover .dot {
+    scale: 1.18;
+  }
+}

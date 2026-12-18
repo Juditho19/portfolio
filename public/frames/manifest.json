@@ -1,0 +1,14 @@
+{
+  "desktop": {
+    "count": 97,
+    "width": 720,
+    "height": 1090,
+    "pattern": "/frames/desktop/{n}.webp"
+  },
+  "mobile": {
+    "count": 49,
+    "width": 540,
+    "height": 818,
+    "pattern": "/frames/mobile/{n}.webp"
+  }
+}

@@ -1,0 +1,44 @@
+/* The editor keeps its own fixed colors, so no choice made in it can hide it. */
+.pencil {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 70;
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  border: 2px solid #fbe6cf;
+  border-radius: 99px;
+  background: #0d1425;
+  color: #fbe6cf;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+  transition: rotate 300ms, scale 300ms;
+}
+.pencil:hover {
+  rotate: -12deg;
+  scale: 1.08;
+}
+.note {
+  position: fixed;
+  top: 5.5rem;
+  left: 50%;
+  z-index: 70;
+  display: flex;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem 0.75rem 1.25rem;
+  border-radius: 16px;
+  background: #0d1425;
+  color: #fbe6cf;
+  font-size: 16px;
+  translate: -50% 0;
+}
+.note button {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  font-weight: 700;
+  text-decoration: underline 2px;
+}

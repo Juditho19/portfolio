@@ -1,0 +1,98 @@
+/*
+ * Design tokens. Judith's palette: navy, olive, beige, terracotta, charcoal.
+ * Each has the two tones of her swatch sheet. The hero draws with the same
+ * values in src/modules/stage/StagePainter.ts.
+ */
+@theme static {
+  --color-night: #0d1425;
+  --color-navy: #203050;
+  --color-olive-deep: #3c381b;
+  --color-olive: #69613c;
+  --color-sand: #b48a62;
+  --color-beige: #ccac8a;
+  --color-terracotta-deep: #813419;
+  --color-terracotta: #a54424;
+  --color-charcoal: #363536;
+  --color-charcoal-soft: #555354;
+
+  /* Brighter tones for giant letters on the dark grounds. */
+  --color-ember: #d06c44;
+  --color-moss: #7d7449;
+
+  /* The sheet's pale gold lettering, and beige thinned out for a page ground. */
+  --color-linen: #fbe6cf;
+  --color-cloth: #efe1cd;
+
+  --font-poster: "League Gothic Variable", "Arial Narrow", Impact, sans-serif;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+
+  --spacing-gutter: clamp(1.25rem, 3.6vw, 3.5rem);
+  --spacing-touch: 2.75rem;
+}
+
+/*
+ * Roles. Every section uses these pairs, so repainting the page is one change.
+ * --dusk is always dark, so light text on glass stays readable over --glow.
+ */
+:root {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --ground: var(--color-cloth);
+  --text: var(--color-night);
+  --quiet: #59452f;
+  --pop: var(--color-terracotta);
+  --on-pop: var(--color-linen);
+  --field: var(--color-navy);
+  --on-field: var(--color-linen);
+  --dusk: var(--color-olive-deep);
+  --on-dusk: var(--color-linen);
+  --glow: var(--color-ember);
+}
+
+[data-theme="navy"] {
+  --ground: var(--color-navy);
+  --text: var(--color-linen);
+  --quiet: var(--color-beige);
+  --pop: var(--color-beige);
+  --on-pop: var(--color-night);
+  --field: var(--color-terracotta);
+  --on-field: var(--color-linen);
+  --dusk: var(--color-night);
+  --glow: var(--color-terracotta);
+}
+
+[data-theme="olive"] {
+  --ground: #4d4729;
+  --text: var(--color-linen);
+  --quiet: #e2cba9;
+  --pop: #efcb9c;
+  --on-pop: var(--color-olive-deep);
+  --field: var(--color-beige);
+  --on-field: var(--color-night);
+  --dusk: var(--color-night);
+  --glow: var(--color-moss);
+}
+
+[data-theme="terracotta"] {
+  --ground: #8f3a1e;
+  --text: var(--color-linen);
+  --quiet: #f5cfac;
+  --pop: #f5cfac;
+  --on-pop: var(--color-night);
+  --field: var(--color-navy);
+  --on-field: var(--color-linen);
+  --dusk: var(--color-charcoal);
+  --glow: var(--color-ember);
+}
+
+[data-theme="charcoal"] {
+  --ground: var(--color-charcoal);
+  --text: var(--color-linen);
+  --quiet: var(--color-beige);
+  --pop: #efb58a;
+  --on-pop: var(--color-night);
+  --field: var(--color-olive-deep);
+  --on-field: var(--color-linen);
+  --dusk: var(--color-terracotta-deep);
+  --glow: var(--color-beige);
+}
