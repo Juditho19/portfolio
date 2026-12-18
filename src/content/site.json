@@ -85,36 +85,30 @@
   },
   "portraits": {
     "hero": null,
-    "heroReel": {
-      "large": {
-        "count": 97,
-        "parts": [
-          "https://tsvzwswfiizykycw.public.blob.vercel-storage.com/reels/7af1301ca44ba4207b66141977281c32.reel",
-          "https://tsvzwswfiizykycw.public.blob.vercel-storage.com/reels/f8b178101319ee180ebee6daaad2a9e0.reel"
-        ]
-      },
-      "small": {
-        "count": 49,
-        "parts": [
-          "https://tsvzwswfiizykycw.public.blob.vercel-storage.com/reels/e6b9fa7fbd615f64a76cc470a27a4339.reel",
-          "https://tsvzwswfiizykycw.public.blob.vercel-storage.com/reels/535779ce11167e1f56895b84b265c3a9.reel"
-        ]
-      },
-      "poster": {
-        "src": "https://tsvzwswfiizykycw.public.blob.vercel-storage.com/pictures/9b0b1500fce77f5130c16550548a2458.webp",
-        "alt": "",
-        "width": 720,
-        "height": 1090
-      }
-    },
+    "heroReel": null,
     "heroScroll": null,
     "heroSize": 100,
     "heroShift": 0,
     "dial": [
+      {
+        "src": "https://tsvzwswfiizykycw.public.blob.vercel-storage.com/pictures/ee29ae3417fda51a08531cb6c878b808.webp",
+        "alt": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "https://tsvzwswfiizykycw.public.blob.vercel-storage.com/pictures/9b0ebcc2ce886a019e9f40c7d11e8158.webp",
+        "alt": "",
+        "width": 1800,
+        "height": 1200
+      },
       null,
-      null,
-      null,
-      null,
+      {
+        "src": "https://tsvzwswfiizykycw.public.blob.vercel-storage.com/pictures/9b0ebcc2ce886a019e9f40c7d11e8158.webp",
+        "alt": "",
+        "width": 1800,
+        "height": 1200
+      },
       null,
       null
     ]
@@ -220,16 +214,16 @@
   ],
   "dialScreens": [
     {
-      "src": "/images/healthcare-services.webp",
+      "src": "https://tsvzwswfiizykycw.public.blob.vercel-storage.com/pictures/0836f5ca9daf4c1c522d6fc27b7e0615.webp",
       "alt": "",
-      "width": 1192,
-      "height": 745
+      "width": 1800,
+      "height": 1200
     },
     {
-      "src": "/images/healthcare-home.webp",
+      "src": "https://tsvzwswfiizykycw.public.blob.vercel-storage.com/pictures/ea8a41fd785144c21343ddd4dd49ce24.webp",
       "alt": "",
-      "width": 1192,
-      "height": 745
+      "width": 1800,
+      "height": 1200
     },
     {
       "src": "/images/healthcare-samples.webp",
